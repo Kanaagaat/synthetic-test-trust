@@ -30,7 +30,14 @@ Sets: the "dataset" scenario of eval_many.py (real test with dataset boxes; S-te
 with every real glioma swapped for its blind-boxed twin), so real and synthetic sets are paired image by image.
 
 Output: viz/regret.json
+
+    python scripts/regret.py --average-scores
+
+Exploratory split-half comparison on the final checkpoints. Select by the equal-weight mean
+of the OpenAI and Gemini scores on half A, and compare to each original selector on the same
+splits. Output: viz/regret_score_average.json. Both modes read cached predictions only.
 """
+import argparse
 import json
 import sys
 from collections import defaultdict
@@ -45,8 +52,10 @@ import eval_tests as E  # noqa: E402
 ROOT = E.ROOT
 RUNS = ["colab/runs_A", "colab/runs_BC", "colab/runs_FD"]
 TESTS = ("real", "s_test", "s_test_gemini")
+AVERAGE = "mean_s_test_score"
 SELECT_BY = ("AP50", "recall@0.25")
 N_BOOT, N_SPLIT = 1000, 1000
+AVERAGE_SEED = 2403
 
 
 def load():
@@ -102,10 +111,13 @@ def outcomes(d, idx):
 OUTS = ("missed_per_100", "false_alarms_per_100_tumor_free", "glioma_false_alarms_per_100_non_glioma")
 
 
+def top_indices(scores):
+    return np.flatnonzero(np.isclose(scores, np.nanmax(scores), rtol=0, atol=1e-12))
+
+
 def choose(names, data, test, idx, metric):
-    s = np.array([score(data[n, test], idx, metric) for n in names])
-    best = np.nanmax(s)
-    return [n for n, v in zip(names, s) if np.isclose(v, best, rtol=0, atol=1e-12)]
+    scores = np.array([score(data[n, test], idx, metric) for n in names])
+    return [names[i] for i in top_indices(scores)]
 
 
 def mean_outcome(chosen, data, idx):
@@ -119,6 +131,20 @@ def ci(v):
 
 def variant_of(name):
     return name.split("@")[0].rsplit("_s", 1)[0]
+
+
+def split_halves(groups, n_gt, rng):
+    keys = sorted(groups)
+    strata = [[k for k in keys if n_gt[groups[k]].sum() > 0], [k for k in keys if n_gt[groups[k]].sum() == 0]]
+    for _ in range(N_SPLIT):
+        half_a, half_b = [], []
+        for st in strata:
+            perm = rng.permutation(len(st))
+            cut = len(st) // 2 + (rng.random() < 0.5) * (len(st) % 2)
+            half_a += [st[j] for j in perm[:cut]]
+            half_b += [st[j] for j in perm[cut:]]
+        yield (np.array([i for g in half_a for i in groups[g]]),
+               np.array([i for g in half_b for i in groups[g]]))
 
 
 def analyse(names, data, groups, n_items, rng):
@@ -151,16 +177,7 @@ def analyse(names, data, groups, n_items, rng):
         sh = {t: {k: [] for k in OUTS} for t in TESTS}
         sh_d = {t: [] for t in TESTS}
         n_gt = data[names[0], "real"]["n_gt"]
-        strata = [[k for k in keys if n_gt[groups[k]].sum() > 0], [k for k in keys if n_gt[groups[k]].sum() == 0]]
-        for _ in range(N_SPLIT):
-            half_a, half_b = [], []
-            for st in strata:
-                perm = rng.permutation(len(st))
-                cut = len(st) // 2 + (rng.random() < 0.5) * (len(st) % 2)  # odd stratum: the extra group goes either way
-                half_a += [st[j] for j in perm[:cut]]
-                half_b += [st[j] for j in perm[cut:]]
-            a = np.array([i for g in half_a for i in groups[g]])
-            b = np.array([i for g in half_b for i in groups[g]])
+        for a, b in split_halves(groups, n_gt, rng):
             for t in TESTS:
                 c = choose(names, data, t, a, metric)
                 o = mean_outcome(c, data, b)
@@ -180,10 +197,56 @@ def analyse(names, data, groups, n_items, rng):
     return res
 
 
+def compare_score_average(names, data, groups):
+    """Use identical group splits for both pools, both metrics and all four selectors."""
+    is_d = np.array([variant_of(name) == "D" for name in names])
+    pools = {"all_final": np.arange(len(names)), "without_D": np.flatnonzero(~is_d)}
+    metrics = {}
+    splits = list(split_halves(groups, data[names[0], "real"]["n_gt"], np.random.default_rng(AVERAGE_SEED)))
+    for metric in SELECT_BY:
+        observations = defaultdict(list)
+        for a, b in splits:
+            scores_a = {tag: np.array([score(data[name, tag], a, metric) for name in names]) for tag in TESTS}
+            scores_a[AVERAGE] = (scores_a["s_test"] + scores_a["s_test_gemini"]) / 2
+            scores_b = np.array([score(data[name, "real"], b, metric) for name in names])
+            missed_b = np.array([outcomes(data[name, "real"], b)["missed_per_100"] for name in names])
+            for pool, indices in pools.items():
+                for tag, scores in scores_a.items():
+                    chosen = indices[top_indices(scores[indices])]
+                    tau = M.kendall_tau_b(scores[indices], scores_b[indices])
+                    observations[pool, tag].append((missed_b[chosen].mean(), is_d[chosen].mean(), tau))
+        metrics[metric] = {}
+        for pool, indices in pools.items():
+            reference = np.array(observations[pool, "real"])[:, 0]
+            selectors = {}
+            for tag in (*TESTS, AVERAGE):
+                missed, picked_d, tau = np.array(observations[pool, tag]).T
+                regret = missed - reference
+                selectors[tag] = {"mean_missed_per_100": float(missed.mean()),
+                                  "mean_regret_per_100": float(regret.mean()),
+                                  "regret_range95": ci(regret),
+                                  "mean_tau_b": float(np.nanmean(tau)),
+                                  "share_choosing_D": float(picked_d.mean())}
+            metrics[metric][pool] = {"n_candidates": len(indices), "selectors": selectors}
+    return {"splits": N_SPLIT, "seed": AVERAGE_SEED, "range_note": "2.5–97.5% over splits of the same test groups",
+            "metrics": metrics}
+
+
 def main():
-    rng = np.random.default_rng(0)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--average-scores", action="store_true",
+                        help="compare the two-generator mean score with the individual selectors")
+    args = parser.parse_args()
     models, real, data, groups = load()
-    pools = {"best18": [m["name"] for m in models if m["ckpt"] == "best"],
+    best = [m["name"] for m in models if m["ckpt"] == "best"]
+    if args.average_scores:
+        path = ROOT / "viz" / "regret_score_average.json"
+        path.write_text(json.dumps(compare_score_average(best, data, groups), indent=2) + "\n")
+        print("wrote", path)
+        return
+
+    rng = np.random.default_rng(0)
+    pools = {"best18": best,
              "all72": [m["name"] for m in models if m["epochs"] is None or m["epochs"] >= 25]}
     pools["best15_noD"] = [n for n in pools["best18"] if variant_of(n) != "D"]
     pools["all60_noD"] = [n for n in pools["all72"] if variant_of(n) != "D"]

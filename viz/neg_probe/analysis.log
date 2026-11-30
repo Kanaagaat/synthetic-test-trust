@@ -1,0 +1,108 @@
+
+######## primary
+
+== N1 (52 tumor-free twins of test gliomas, 37 groups): share with a glioma box >= 0.25 (best.pt, mean of 3 seeds)
+  A_full  glioma   1.3%  any class  17.3%  mean max glioma conf 0.014
+  A_low   glioma   0.6%  any class  14.1%  mean max glioma conf 0.005
+  B_low   glioma   0.0%  any class  10.3%  mean max glioma conf 0.002
+  C_low   glioma   0.6%  any class   3.2%  mean max glioma conf 0.012
+  C_full  glioma   1.3%  any class   3.8%  mean max glioma conf 0.010
+  D       glioma   0.0%  any class   0.0%  mean max glioma conf 0.001
+  C_low - never      +0.0 pp  [-1.3, +1.6]
+  C_full - never     +0.6 pp  [-0.7, +2.4]
+  D - never          -0.6 pp  [-1.4, +0.0]
+  A_full - never     +0.6 pp  [-0.4, +2.0]
+
+== N2 (45 twins of real tumor-free images): glioma box share, twin vs real original
+  A_full  twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin   9.6% real   6.7%
+  A_low   twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin   9.6% real   5.9%
+  B_low   twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin   5.2% real   5.9%
+  C_low   twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin   3.0% real   3.7%
+  C_full  twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin   3.7% real   3.0%
+  D       twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin   1.5% real   3.0%
+  C_low - never      +0.0 pp  [+0.0, +0.0]
+  C_full - never     +0.0 pp  [+0.0, +0.0]
+  D - never          +0.0 pp  [+0.0, +0.0]
+  A_full - never     +0.0 pp  [+0.0, +0.0]
+
+######## primary_without_flagged (excluded: syn_neg_fr_0024, syn_neg_fr_0025, syn_neg_fr_0026, syn_neg_fr_0040, syn_neg_fr_0041, syn_neg_fr_0042, syn_neg_gl_0035)
+
+== N1 (51 tumor-free twins of test gliomas, 36 groups): share with a glioma box >= 0.25 (best.pt, mean of 3 seeds)
+  A_full  glioma   1.3%  any class  17.6%  mean max glioma conf 0.014
+  A_low   glioma   0.7%  any class  13.7%  mean max glioma conf 0.005
+  B_low   glioma   0.0%  any class  10.5%  mean max glioma conf 0.002
+  C_low   glioma   0.7%  any class   3.3%  mean max glioma conf 0.012
+  C_full  glioma   1.3%  any class   3.9%  mean max glioma conf 0.010
+  D       glioma   0.0%  any class   0.0%  mean max glioma conf 0.001
+  C_low - never      +0.0 pp  [-1.3, +1.5]
+  C_full - never     +0.7 pp  [-0.7, +2.4]
+  D - never          -0.7 pp  [-1.4, +0.0]
+  A_full - never     +0.7 pp  [-0.5, +2.0]
+
+== N2 (39 twins of real tumor-free images): glioma box share, twin vs real original
+  A_full  twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin  11.1% real   7.7%
+  A_low   twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin  11.1% real   6.8%
+  B_low   twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin   6.0% real   6.8%
+  C_low   twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin   3.4% real   4.3%
+  C_full  twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin   4.3% real   3.4%
+  D       twin   0.0%  real   0.0%  diff  +0.0 pp | any class twin   1.7% real   3.4%
+  C_low - never      +0.0 pp  [+0.0, +0.0]
+  C_full - never     +0.0 pp  [+0.0, +0.0]
+  D - never          +0.0 pp  [+0.0, +0.0]
+  A_full - never     +0.0 pp  [+0.0, +0.0]
+
+######## secondary
+
+== level (best.pt, mean of seeds): AP50 / recall
+  real            A_full 0.864/0.822  A_low 0.725/0.638  B_low 0.672/0.603  C_low 0.768/0.672  C_full 0.834/0.793  D 0.614/0.471
+  s_test          A_full 0.976/0.977  A_low 0.947/0.889  B_low 0.940/0.854  C_low 0.979/0.977  C_full 0.967/0.971  D 0.980/0.977
+  s_test_negfree  A_full 0.976/0.977  A_low 0.947/0.889  B_low 0.941/0.854  C_low 0.979/0.977  C_full 0.967/0.971  D 0.980/0.977
+  s_test_negall   A_full 0.975/0.977  A_low 0.945/0.889  B_low 0.939/0.854  C_low 0.978/0.977  C_full 0.967/0.971  D 0.980/0.977
+
+== residual beyond scale compression (reference line on A_full/A_low/B_low)
+  AP50        s_test          D/best           +0.112 [0.04, 0.219]
+  AP50        s_test          D/all_ckpts      +0.133 [0.039, 0.248]
+  AP50        s_test          C_low/all_ckpts  +0.058 [0.022, 0.106]
+  AP50        s_test          C_full/all_ckpts +0.014 [-0.004, 0.051]
+  AP50        s_test_negfree  D/best           +0.112 [0.04, 0.22] | minus s_test -0.000 [-0.001, 0.001]
+  AP50        s_test_negfree  D/all_ckpts      +0.133 [0.038, 0.249] | minus s_test -0.000 [-0.002, 0.001]
+  AP50        s_test_negfree  C_low/all_ckpts  +0.058 [0.022, 0.106] | minus s_test +0.000 [-0.0, 0.0]
+  AP50        s_test_negfree  C_full/all_ckpts +0.014 [-0.004, 0.051] | minus s_test +0.000 [-0.0, 0.0]
+  AP50        s_test_negall   D/best           +0.119 [0.044, 0.229] | minus s_test +0.006 [0.003, 0.01]
+  AP50        s_test_negall   D/all_ckpts      +0.140 [0.044, 0.257] | minus s_test +0.007 [0.003, 0.012]
+  AP50        s_test_negall   C_low/all_ckpts  +0.060 [0.025, 0.109] | minus s_test +0.003 [0.001, 0.004]
+  AP50        s_test_negall   C_full/all_ckpts +0.015 [-0.003, 0.053] | minus s_test +0.001 [-0.0, 0.003]
+  recall@0.25 s_test          D/best           +0.223 [0.108, 0.36]
+  recall@0.25 s_test          D/all_ckpts      +0.266 [0.133, 0.407]
+  recall@0.25 s_test          C_low/all_ckpts  +0.103 [0.051, 0.165]
+  recall@0.25 s_test          C_full/all_ckpts +0.029 [0.007, 0.074]
+  recall@0.25 s_test_negfree  D/best           +0.223 [0.108, 0.36] | minus s_test +0.000 [0.0, 0.0]
+  recall@0.25 s_test_negfree  D/all_ckpts      +0.266 [0.133, 0.407] | minus s_test +0.000 [0.0, 0.0]
+  recall@0.25 s_test_negfree  C_low/all_ckpts  +0.103 [0.051, 0.165] | minus s_test +0.000 [0.0, 0.0]
+  recall@0.25 s_test_negfree  C_full/all_ckpts +0.029 [0.007, 0.074] | minus s_test +0.000 [0.0, 0.0]
+  recall@0.25 s_test_negall   D/best           +0.223 [0.108, 0.36] | minus s_test +0.000 [0.0, 0.0]
+  recall@0.25 s_test_negall   D/all_ckpts      +0.266 [0.133, 0.407] | minus s_test +0.000 [0.0, 0.0]
+  recall@0.25 s_test_negall   C_low/all_ckpts  +0.103 [0.051, 0.165] | minus s_test +0.000 [0.0, 0.0]
+  recall@0.25 s_test_negall   C_full/all_ckpts +0.029 [0.007, 0.074] | minus s_test +0.000 [0.0, 0.0]
+
+== split-half regret, best18 (missed per 100 boxes on real half B; range = spread over splits)
+  AP50|s_test                    +19.5 [2.9, 40.0] worse 98% picks D 52%
+  AP50|s_test_negfree            +19.5 [2.9, 40.0] worse 98% picks D 52%
+  AP50|s_test_negall             +21.9 [4.0, 42.3] worse 98% picks D 60%
+  recall@0.25|s_test             +12.3 [4.0, 21.4] worse 100% picks D 26%
+  recall@0.25|s_test_negfree     +12.3 [4.0, 21.4] worse 100% picks D 26%
+  recall@0.25|s_test_negall      +12.3 [4.0, 21.4] worse 100% picks D 26%
+
+== split-half tau: synthetic half A ~ real half B minus real A ~ real B
+  AP50|best18|s_test                   -0.48 [-0.73, -0.11] below 0 in 98%
+  AP50|best18|s_test_negfree           -0.48 [-0.73, -0.11] below 0 in 98%
+  AP50|best18|s_test_negall            -0.48 [-0.73, -0.09] below 0 in 99%
+  AP50|all72|s_test                    -0.38 [-0.53, -0.15] below 0 in 100%
+  AP50|all72|s_test_negfree            -0.38 [-0.54, -0.15] below 0 in 100%
+  AP50|all72|s_test_negall             -0.39 [-0.54, -0.14] below 0 in 100%
+  recall@0.25|best18|s_test            -0.42 [-0.63, -0.17] below 0 in 99%
+  recall@0.25|best18|s_test_negfree    -0.42 [-0.63, -0.17] below 0 in 99%
+  recall@0.25|best18|s_test_negall     -0.42 [-0.63, -0.17] below 0 in 99%
+  recall@0.25|all72|s_test             -0.44 [-0.56, -0.29] below 0 in 100%
+  recall@0.25|all72|s_test_negfree     -0.44 [-0.56, -0.29] below 0 in 100%
+  recall@0.25|all72|s_test_negall      -0.44 [-0.56, -0.29] below 0 in 100%

@@ -1,0 +1,19 @@
+wrote viz/regret_annotator.json
+
+== dataset: 202 images, 51 glioma pairs, 58 real glioma boxes
+  by AP50        s_test         regret +19.4 [-0.0, 40.2] worse 97% AP50(B) -0.144 [-0.319, 0.001] picks D 52%
+  by AP50        s_test_gemini  regret +13.3 [-7.1, 24.1] worse 96% AP50(B) -0.095 [-0.174, 0.032] picks D 30%
+  by recall@0.25 s_test         regret +12.6 [4.2, 21.9] worse 100% AP50(B) -0.093 [-0.169, -0.021] picks D 26%
+  by recall@0.25 s_test_gemini  regret +16.6 [8.8, 26.6] worse 100% AP50(B) -0.133 [-0.218, -0.059] picks D 42%
+
+== visible: 196 images, 45 glioma pairs, 51 real glioma boxes
+  by AP50        s_test         regret +18.5 [-3.2, 39.1] worse 96% AP50(B) -0.118 [-0.283, 0.039] picks D 53%
+  by AP50        s_test_gemini  regret +11.5 [-11.6, 22.4] worse 94% AP50(B) -0.069 [-0.149, 0.089] picks D 31%
+  by recall@0.25 s_test         regret +12.4 [4.8, 20.0] worse 100% AP50(B) -0.079 [-0.14, -0.024] picks D 25%
+  by recall@0.25 s_test_gemini  regret +14.5 [6.2, 24.0] worse 99% AP50(B) -0.104 [-0.188, -0.032] picks D 41%
+
+== samelabeler: 196 images, 45 glioma pairs, 52 real glioma boxes
+  by AP50        s_test         regret +12.8 [-6.1, 33.3] worse 88% AP50(B) -0.099 [-0.272, 0.029] picks D 53%
+  by AP50        s_test_gemini  regret  +5.4 [-12.0, 18.9] worse 72% AP50(B) -0.040 [-0.117, 0.061] picks D 31%
+  by recall@0.25 s_test         regret +14.9 [6.1, 24.2] worse 100% AP50(B) -0.062 [-0.128, 0.01] picks D 25%
+  by recall@0.25 s_test_gemini  regret +17.3 [7.5, 27.3] worse 100% AP50(B) -0.098 [-0.185, -0.01] picks D 41%

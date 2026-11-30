@@ -87,6 +87,10 @@ ACQUISITIONS = {
 }
 # v4: same variety as v3; softness is now requested for every image in the prompt itself
 ACQUISITIONS["glioma_t1c_v4"] = ACQUISITIONS["glioma_t1c_v3"]
+# synthetic negatives (30.11): no tumor; same variety list
+ACQUISITIONS["normal_t1c_v1"] = ACQUISITIONS["glioma_t1c_v3"]
+ACQUISITIONS["normal_t1c_v2"] = ACQUISITIONS["glioma_t1c_v3"]  # v1 + no tumor-as-cavity, same slice level
+ACQUISITIONS["normal_twin_v1"] = ACQUISITIONS["glioma_t1c_v3"]
 WRAPPER = (
     "Use your image generation tool to create exactly one image from the description below. "
     "Do not run shell commands, write files or ask questions. "
@@ -240,6 +244,42 @@ def make_specs_pool(pool: str, n, per_ref, seed, prefix, start, acquisitions, on
     return specs
 
 
+def test_free_files():
+    """Real test images without any tumor box: references for tumor-free twins (pool S_test_free)."""
+    lab = SUBSET / "labels" / "test"
+    return sorted(p.name for p in (SUBSET / "images" / "test").iterdir()
+                  if not [l for l in (lab / (p.stem + ".txt")).read_text().splitlines() if l.strip()])
+
+
+def twin_acquisitions(purpose="s_test"):
+    """reference file -> acquisition variant of its latest twin of `purpose` (manifest is chronological)."""
+    return {r["refs"]: r["acquisition"] for r in read_manifest() if r["purpose"] == purpose and r["acquisition"]}
+
+
+def make_specs_negative(pool: str, seed, prefix, start, acquisitions, only=None, match_acq=None):
+    """Synthetic negatives (no tumor), one per reference. The name index is the reference's position in the
+    full pool, so a pilot (--only) and the full run never give one name to two references. The rng draw is
+    made for every reference, so acquisitions do not depend on --only either. match_acq: reference ->
+    acquisition to reuse (the glioma twin's), so a twin pair differs only in the tumor."""
+    files = test_free_files() if pool == "S_test_free" else json.loads((ROOT / "refs" / "pools.json").read_text())[pool]
+    split = "test" if pool in ("S_test_refs", "S_test_free") else "train"
+    rng = random.Random(seed)
+    specs = []
+    for i, f in enumerate(files):
+        drawn = rng.choice(acquisitions)
+        if only and f not in only:
+            continue
+        acq = (match_acq or {}).get(f, drawn)
+        specs.append({
+            "name": f"{prefix}_{start + i:04d}",
+            "plane": "from_reference", "location": "", "size": "", "pattern": "no_tumor", "acquisition": acq,
+            "refs": [SUBSET / "images" / split / f],
+            "fill": {"acquisition": acq},
+            "n_tumors": 0,
+        })
+    return specs
+
+
 def run_one(spec, template, out: Path, prompt_version, orchestrator_fallback):
     prompt = template.format(**spec["fill"])
     cmd = ["codex", "exec", "--json", "--skip-git-repo-check", "-s", "read-only",
@@ -349,8 +389,13 @@ def main():
     ap.add_argument("--refs-json", help="per-reference mode: list of {ref, plane, size, ref_pattern}")
     ap.add_argument("--per-ref", type=int, default=2)
     ap.add_argument("--only", help="pool mode: comma-separated reference file names to (re)generate")
-    ap.add_argument("--pool", choices=["R_train", "low_keep", "S_test_refs"],
-                    help="v3 mode: sample references from refs/pools.json (--n refs, 0 = all)")
+    ap.add_argument("--pool", choices=["R_train", "low_keep", "S_test_refs", "S_test_free"],
+                    help="v3 mode: sample references from refs/pools.json (--n refs, 0 = all); "
+                         "S_test_free = real test images without a tumor (only with --negative)")
+    ap.add_argument("--negative", action="store_true",
+                    help="synthetic negatives: no tumor, one image per reference of --pool (all of them)")
+    ap.add_argument("--match-acq", default="",
+                    help="with --negative: reuse the acquisition variant of this purpose's twin of the same reference")
     ap.add_argument("--out", default="generated/pilot")
     ap.add_argument("--purpose", default="pilot")
     ap.add_argument("--prefix", default="syn_gl")
@@ -372,7 +417,15 @@ def main():
     prompt_version = prompt_path.stem
     template = load_template(prompt_path)
     out = ROOT / args.out
-    if args.pool:
+    if args.negative:
+        if not args.pool:
+            raise SystemExit("--negative needs --pool")
+        specs = make_specs_negative(args.pool, args.seed, args.prefix, args.start, ACQUISITIONS[prompt_version],
+                                    set(args.only.split(",")) if args.only else None,
+                                    twin_acquisitions(args.match_acq) if args.match_acq else None)
+    elif args.pool == "S_test_free":
+        raise SystemExit("--pool S_test_free is only for --negative")
+    elif args.pool:
         specs = make_specs_pool(args.pool, args.n, args.per_ref, args.seed, args.prefix, args.start,
                                 ACQUISITIONS[prompt_version], set(args.only.split(",")) if args.only else None)
     elif args.refs_json:

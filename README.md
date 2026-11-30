@@ -1,14 +1,14 @@
-# Synthetic Test Sets Mislead Detector Selection When Candidates Include Synthetic-Trained Models
+# When Synthetic Tests Pick the Wrong Glioma Detector
 
-*Paired evidence from glioma MRI with two general-purpose image generators.*
+*Paired evidence on candidates trained on generated images, with two general-purpose image generators.*
 
 Code, synthetic data and results of a paired study that started from the question: **can a test set made
 by a general-purpose image generator replace a real test set for brain-MRI tumor detection?**
 
 **Main result.** Used to choose one of 18 YOLO11n detectors, either synthetic test picked models that
-missed 12-19 more of every 100 glioma boxes on held-out real images than the model picked by the real
-test. The error was driven by the candidates trained only on synthetic gliomas; without them the cost fell
-to 3-5 boxes and was uncertain (finding 4 below).
+missed 12-19 more of every 100 annotated glioma boxes (confidence 0.25) on held-out real images than the
+model picked by the real test. The error was driven by the candidates trained only on synthetic gliomas;
+without them the cost fell to 3-5 boxes and was uncertain (finding 5 below).
 
 > **All images under `generated/` are AI-generated** (OpenAI gpt-image; the second S-test: Google Gemini).
 > They are not patient data and must not be used for any clinical purpose.
@@ -56,14 +56,23 @@ real/twin pairs (202 images).
    (residual over never-synthetic models of equal real performance: AP50 +0.11, recall +0.22). The
    Gemini S-test gives a residual at least as large (AP50 +0.11, recall +0.31), so there is no evidence
    that the bias is tied to the generator of the training images.
-4. Cost of choosing a model by a synthetic test: picking one of the 18 trained detectors by either
+4. Synthetic negatives (added 30.11.2026; analysis fixed before the images were generated): on 52
+   OpenAI-generated tumor-free twins of the test gliomas, the three synthetic-only detectors (D) produced
+   no glioma detection at confidence 0.25, so a generated look alone does not trigger them. Adding these
+   images to the S-test raised the AP50-based selection cost from 19.5 to 21.9 missed boxes per 100
+   instead of lowering it; replacing the 45 real tumor-free test images by their twins changed nothing.
+   Never-synthetic models placed pituitary boxes on the normal gland in 10-16% of the generated
+   tumor-free T1c slices, synthetic-trained ones in 0-3% (the dataset has no real tumor-free T1c images).
+5. Cost of choosing a model by a synthetic test: picking one of the 18 trained detectors by either
    S-test, instead of the real test, selects a model that misses 12-19 more of every 100 glioma boxes on
    held-out real images (stratified split-half, 1,000 splits; worse in 95-100% of splits). Without the
-   synthetic-only regime D among the candidates the cost falls to 3-5 and is uncertain. Counted per
+   synthetic-only regime D among the candidates the cost falls to 3-5 and is uncertain. With one
+   annotator for real and synthetic boxes (45 pairs), the cost of choosing by AP50 falls to 13 and 5,
+   while the cost of choosing by recall stays at 15 and 17 (`viz/regret_annotator.json`). Counted per
    annotated box, not per patient (the dataset has no patient IDs).
-5. As training data, synthetic gliomas give a small, uncertain gain with scarce real data, none with
+6. As training data, synthetic gliomas give a small, uncertain gain with scarce real data, none with
    full data, and cannot replace real gliomas.
-6. A logistic regression separates synthetic from real images with AUC 0.98; we found no sign that the
+7. A logistic regression separates synthetic from real images with AUC 0.98; we found no sign that the
    synthetic images copy their references or the validation/test images.
 
 The scope is one training generator (two for the S-test), one prompt, one dataset and one detector. A
@@ -84,6 +93,9 @@ generated/
   s_test_gemini/           Gemini twins of the same references (labels_blind/, prompts/ = exact prompt per twin,
                            spec.json, compare_sheet.jpg = reference | OpenAI twin | Gemini twin);
                            high_reasoning/ = 13 superseded images made with another reasoning level (not used)
+  s_test_neg_gl/           tumor-free twins of the same 52 glioma references (synthetic negatives, no boxes);
+                           review_p*.jpg = reference | glioma twin | tumor-free twin; pilot_v1/ = superseded pilot
+  s_test_neg_free/         twins of the 45 real tumor-free test images (synthetic negatives, no boxes)
   train_low/, train_full/  synthetic training gliomas (labels/ = reviewed boxes, labels_draft/ = model drafts)
   real_test_blind/         blind re-annotation of the real test gliomas by the same annotator (one-annotator scenario)
   pilot*/                  prompt pilots (not used in the experiments)
@@ -93,6 +105,9 @@ scripts/                   all code
 viz/                       results: rq1_many/summary.json, selfgen.json (and *_s_test_gemini.json for the
                            Gemini S-test), rq1_many/visible_control.json, regret.json (model-selection cost),
                            tau_split_half.json (real-vs-real baseline for rank agreement),
+                           regret_annotator.json (selection cost under three box scenarios),
+                           regret_score_average.json (selection by the mean of both S-tests),
+                           neg_probe/analysis.json (synthetic negatives),
                            rq3_classifier.json, leak_check.json, batch_table.csv, figures (viz/article/),
                            contact sheets
 ```
@@ -129,6 +144,15 @@ Python 3.13; `pip install -r requirements.txt`. All scripts are run from the rep
    python scripts/rq1_visible_control.py
    python scripts/regret.py
    python scripts/tau_split_half.py   # real-vs-real baseline for Kendall tau (cached stats only)
+   python scripts/regret_annotator.py # selection cost under three box scenarios (cached stats only)
+   python scripts/regret.py --average-scores   # selection by the mean of both S-test scores
+   ```
+   Synthetic negatives (generation needs the Codex CLI as in step 2; review by eye before any model is run):
+   ```bash
+   python scripts/generate_codex.py --prompt prompts/normal_t1c_v2.md --pool S_test_refs --negative --match-acq s_test --seed 41 --out generated/s_test_neg_gl --purpose s_test_neg_gl --prefix syn_neg_gl
+   python scripts/generate_codex.py --prompt prompts/normal_twin_v1.md --pool S_test_free --negative --seed 42 --out generated/s_test_neg_free --purpose s_test_neg_free --prefix syn_neg_fr
+   python scripts/neg_probe.py sheet && python scripts/neg_probe.py accept
+   python scripts/neg_probe.py eval && python scripts/neg_probe.py analyze
    ```
 7. **Synthetic data analysis:** `python scripts/rq3_classifier.py`, `python scripts/batch_table.py`,
    `python scripts/leak_check.py`.

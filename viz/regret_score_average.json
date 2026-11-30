@@ -1,0 +1,191 @@
+{
+  "splits": 1000,
+  "seed": 2403,
+  "range_note": "2.5\u201397.5% over splits of the same test groups",
+  "metrics": {
+    "AP50": {
+      "all_final": {
+        "n_candidates": 18,
+        "selectors": {
+          "real": {
+            "mean_missed_per_100": 19.254756012886908,
+            "mean_regret_per_100": 0.0,
+            "regret_range95": [
+              0.0,
+              0.0
+            ],
+            "mean_tau_b": 0.5815036436216402,
+            "share_choosing_D": 0.001
+          },
+          "s_test": {
+            "mean_missed_per_100": 38.646319124113624,
+            "mean_regret_per_100": 19.391563111226716,
+            "regret_range95": [
+              -7.105427357601002e-15,
+              40.23976293103448
+            ],
+            "mean_tau_b": 0.10309806112162051,
+            "share_choosing_D": 0.5203939033189033
+          },
+          "s_test_gemini": {
+            "mean_missed_per_100": 32.55960258084941,
+            "mean_regret_per_100": 13.304846567962505,
+            "regret_range95": [
+              -7.1462780514504685,
+              24.140543364681296
+            ],
+            "mean_tau_b": 0.22875725925891413,
+            "share_choosing_D": 0.29671568986568986
+          },
+          "mean_s_test_score": {
+            "mean_missed_per_100": 43.029332879613804,
+            "mean_regret_per_100": 23.774576866726893,
+            "regret_range95": [
+              3.5579004329004316,
+              49.99999999999999
+            ],
+            "mean_tau_b": 0.2021563540946712,
+            "share_choosing_D": 0.6704638167388167
+          }
+        }
+      },
+      "without_D": {
+        "n_candidates": 15,
+        "selectors": {
+          "real": {
+            "mean_missed_per_100": 19.209301467432365,
+            "mean_regret_per_100": 0.0,
+            "regret_range95": [
+              0.0,
+              0.0
+            ],
+            "mean_tau_b": 0.5277524495240284,
+            "share_choosing_D": 0.0
+          },
+          "s_test": {
+            "mean_missed_per_100": 22.713225109304837,
+            "mean_regret_per_100": 3.503923641872474,
+            "regret_range95": [
+              -15.009615384615383,
+              19.999999999999996
+            ],
+            "mean_tau_b": 0.32473784569484515,
+            "share_choosing_D": 0.0
+          },
+          "s_test_gemini": {
+            "mean_missed_per_100": 23.68534908254182,
+            "mean_regret_per_100": 4.476047615109455,
+            "regret_range95": [
+              -18.19201631701632,
+              14.065875771604935
+            ],
+            "mean_tau_b": 0.5051083041788422,
+            "share_choosing_D": 0.0
+          },
+          "mean_s_test_score": {
+            "mean_missed_per_100": 21.465753834799372,
+            "mean_regret_per_100": 2.256452367367011,
+            "regret_range95": [
+              -19.796875,
+              20.689655172413804
+            ],
+            "mean_tau_b": 0.5161465234990591,
+            "share_choosing_D": 0.0
+          }
+        }
+      }
+    },
+    "recall@0.25": {
+      "all_final": {
+        "n_candidates": 18,
+        "selectors": {
+          "real": {
+            "mean_missed_per_100": 19.167278289454444,
+            "mean_regret_per_100": 0.0,
+            "regret_range95": [
+              0.0,
+              0.0
+            ],
+            "mean_tau_b": 0.6685147883538748,
+            "share_choosing_D": 0.0
+          },
+          "s_test": {
+            "mean_missed_per_100": 31.81223011713012,
+            "mean_regret_per_100": 12.644951827675671,
+            "regret_range95": [
+              4.166666666666664,
+              21.864079301075268
+            ],
+            "mean_tau_b": 0.2374565722275569,
+            "share_choosing_D": 0.2592687562437563
+          },
+          "s_test_gemini": {
+            "mean_missed_per_100": 35.79809209914003,
+            "mean_regret_per_100": 16.630813809685584,
+            "regret_range95": [
+              8.784527972027973,
+              26.563501602564102
+            ],
+            "mean_tau_b": 0.05979281381986181,
+            "share_choosing_D": 0.4168120046620046
+          },
+          "mean_s_test_score": {
+            "mean_missed_per_100": 39.449102523468554,
+            "mean_regret_per_100": 20.281824234014106,
+            "regret_range95": [
+              7.27236070381232,
+              42.31770833333333
+            ],
+            "mean_tau_b": 0.13032995840366776,
+            "share_choosing_D": 0.5221752164502165
+          }
+        }
+      },
+      "without_D": {
+        "n_candidates": 15,
+        "selectors": {
+          "real": {
+            "mean_missed_per_100": 19.167278289454444,
+            "mean_regret_per_100": 0.0,
+            "regret_range95": [
+              0.0,
+              0.0
+            ],
+            "mean_tau_b": 0.5666846186451803,
+            "share_choosing_D": 0.0
+          },
+          "s_test": {
+            "mean_missed_per_100": 24.305740619243966,
+            "mean_regret_per_100": 5.138462329789521,
+            "regret_range95": [
+              -2.2241379310344818,
+              12.312499999999998
+            ],
+            "mean_tau_b": 0.5154266995965068,
+            "share_choosing_D": 0.0
+          },
+          "s_test_gemini": {
+            "mean_missed_per_100": 23.040348655344285,
+            "mean_regret_per_100": 3.873070365889841,
+            "regret_range95": [
+              -6.065340909090914,
+              11.668209876543207
+            ],
+            "mean_tau_b": 0.39002690818362235,
+            "share_choosing_D": 0.0
+          },
+          "mean_s_test_score": {
+            "mean_missed_per_100": 23.977020438893394,
+            "mean_regret_per_100": 4.809742149438949,
+            "regret_range95": [
+              -3.8467741935483946,
+              16.001234567901236
+            ],
+            "mean_tau_b": 0.44840856581265065,
+            "share_choosing_D": 0.0
+          }
+        }
+      }
+    }
+  }
+}
