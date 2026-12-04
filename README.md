@@ -124,7 +124,7 @@ generated/
 colab/                     training notebook (Colab, T4) and its code;
                            runs_*/<run>/ = args.yaml, results.csv, done.json (YOLO11n weights: see Releases);
                            runs_pc/ = control rerun of A_full_s0 on the PC; runs_rtdetr/ = the 12 RT-DETR runs
-                           (their weights are not released yet)
+                           (best.pt: release v1.1)
 pc/                        scripts run on the local GPU: train_local.py (PC control and RT-DETR training),
                            eval_rtdetr_pc.py and rtdetr_check_pc.py (RT-DETR evaluation), cut_translate.py
 scripts/                   all code
@@ -161,6 +161,10 @@ Python 3.13; `pip install -r requirements.txt`. All scripts are run from the rep
    `colab/train_rq2_colab.ipynb` on a Colab T4 (Ultralytics 8.4.190, 100 epochs, seeds 0-2).
 5. **Weights:** download `runs_weights.zip` from the
    [release](../../releases) and unzip it in the repository root; it fills `colab/runs_*/<run>/weights/`.
+   The RT-DETR-l weights are `rtdetr_weights.zip` in release v1.1 (`best.pt` of the 12 runs only; it fills
+   `colab/runs_rtdetr/<run>/weights/`). Their absolute training paths were made relative and Ultralytics' git
+   field dropped (`scripts/pack_rtdetr_weights.py`); the tensors are unchanged, `SHA256SUMS` in the zip lists
+   both versions of each file.
 6. **Evaluation:**
    ```bash
    python scripts/eval_many.py --runs colab/runs_A --runs colab/runs_BC --runs colab/runs_FD
@@ -196,6 +200,12 @@ Python 3.13; `pip install -r requirements.txt`. All scripts are run from the rep
    python scripts/rtdetr_check.py                                     # RT-DETR analysis (or pc/eval_rtdetr_pc.py
                                                                       # + pc/rtdetr_check_pc.py on the PC)
    ```
+   From the released `best.pt` (release v1.1): `python scripts/eval_many.py --runs colab/runs_rtdetr --syn
+   s_test_gemini --only-eval` fills the per-image stats cache (~7 min per checkpoint on a CPU), then
+   `python scripts/rtdetr_primary_quick.py colab/runs_rtdetr s_test viz/rtdetr/primary_bestonly_s_test.json`
+   (and the same with `s_test_gemini`) reproduces the pre-registered outcome and the regime contrasts. The
+   ranking and residual parts of `rtdetr_check.py` use 41 checkpoints (epochs 25, 50, 75 and best), whose
+   intermediate weights are not released.
    `rq2_data.zip` is made by `scripts/pack_colab.py`. RT-DETR is evaluated with Ultralytics' `RTDETR()`
    validator (`eval_tests.detector` picks it); loaded through `YOLO()` its numbers would be silently wrong.
 10. **Translation ablation:** `python scripts/pack_cut_inputs.py`, `python pc/cut_translate.py --zip
@@ -213,7 +223,8 @@ trained on the PC are compared only with each other.
 - Synthetic images, boxes, manifest and results: CC BY 4.0.
 - Real images in `data/subset_v1/`: CC0, from the Kaggle dataset above (Ahmed Sorour).
 - Model weights (`weights/`, release assets) are fine-tuned from Ultralytics YOLO11n and follow the
-  Ultralytics license (AGPL-3.0); the same holds for RT-DETR-l weights if they are released.
+  Ultralytics license (AGPL-3.0); the RT-DETR-l weights (release v1.1) are fine-tuned from Ultralytics
+  RT-DETR-l and follow the same license.
 
 ## Acknowledgments
 
