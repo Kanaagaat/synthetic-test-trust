@@ -56,18 +56,21 @@ CKPTS = ("epoch0", "epoch25", "epoch50", "epoch75", "best")
 
 def find_models(run_dirs):
     models = [{"name": "bonus", "weights": E.BONUS, "run": "bonus", "variant": "bonus", "seed": None,
-               "ckpt": "best", "epochs": None}]
+               "ckpt": "best", "epochs": None, "arch": "yolo11n"}]
     for rd in run_dirs:
         for run in sorted(p for p in Path(rd).iterdir() if (p / "done.json").exists()):
             variant, seed = run.name.rsplit("_s", 1)
             if not seed.isdigit():  # e.g. A_full_s0_ctrl: environment control, compared separately
                 print("skip (control run):", run.name)
                 continue
+            # RT-DETR runs (03.12) are named rtdetr_<variant>_s<seed>: their variant keeps the prefix, so they
+            # never share a variant, model name or stats cache file with the YOLO runs of the same variant
+            arch = "rtdetr-l" if run.name.startswith("rtdetr_") else "yolo11n"
             for c in CKPTS:
                 w = run / "weights" / f"{c}.pt"
                 if w.exists():
                     models.append({"name": f"{run.name}@{c}", "weights": w, "run": run.name, "variant": variant,
-                                   "seed": int(seed), "ckpt": c,
+                                   "seed": int(seed), "ckpt": c, "arch": arch,
                                    "epochs": None if c == "best" else int(c[5:]) + 1})
     return models
 

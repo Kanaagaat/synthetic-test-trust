@@ -42,6 +42,8 @@ def read_label_text(path: Path):
 
 
 REAL_BLIND = ROOT / "generated" / "real_test_blind" / "labels_blind"
+# the radiologist's blind boxes (04.12.2026, scripts/radiologist_labels.py); no file = the rater saw no tumor
+REAL_RAD = ROOT / "generated" / "real_test_radiologist" / "labels_radiologist"
 
 
 def build_sets(twin_labels="labels_blind", require_both=False, real_labels="dataset"):
@@ -57,12 +59,12 @@ def build_sets(twin_labels="labels_blind", require_both=False, real_labels="data
         img = SUBSET / "images" / "test" / f
         lab = SUBSET / "labels" / "test" / (Path(f).stem + ".txt")
         is_glioma = any(l.split()[0] == "0" for l in read_label_text(lab).splitlines() if l.strip())
-        if is_glioma and real_labels in ("blind", "dataset_subset"):
-            blind = REAL_BLIND / (Path(f).stem + ".txt")
+        if is_glioma and real_labels in ("blind", "dataset_subset", "radiologist"):
+            blind = (REAL_RAD if real_labels == "radiologist" else REAL_BLIND) / (Path(f).stem + ".txt")
             if not blind.exists():  # not labeled yet, or the annotator could not see a tumor
                 missing.append(f)
                 continue
-            if real_labels == "blind":  # same annotator as the twins
+            if real_labels in ("blind", "radiologist"):  # same annotator as the twins
                 lab = blind
         if is_glioma and f not in twins:
             missing.append(f)
@@ -113,10 +115,21 @@ def write_dataset(items, name):
 
 
 # ---------------------------------------------------------------- ultralytics val with per-image stats
+def detector(weights):
+    """The ultralytics wrapper that matches the checkpoint (03.12.2026, RT-DETR check). YOLO() would also load an
+    RT-DETR checkpoint, but then validate it with the YOLO validator (NMS over a different output layout) and give
+    wrong numbers without an error; RTDETR() uses its own validator (top-k in the decoder, no NMS)."""
+    import torch
+    from ultralytics import RTDETR, YOLO
+
+    ck = torch.load(str(weights), map_location="cpu", weights_only=False)
+    m = ck.get("ema") if ck.get("ema") is not None else ck.get("model")
+    return (RTDETR if type(m).__name__ == "RTDETRDetectionModel" else YOLO)(str(weights))
+
+
 def val_stats(weights, yaml, cache: Path):
     if cache.exists():
         return json.loads(cache.read_text())
-    from ultralytics import YOLO
     from ultralytics.utils import metrics as um
 
     captured = {}
@@ -130,9 +143,9 @@ def val_stats(weights, yaml, cache: Path):
 
     um.DetMetrics.update_stats = capture
     try:
-        r = YOLO(str(weights)).val(data=str(yaml), split="test", imgsz=512, batch=16, conf=0.001, iou=0.7,
-                                   plots=False, verbose=False, project=str(ROOT / "viz" / "rq1" / "_val"),
-                                   name=yaml.parent.name, exist_ok=True)
+        r = detector(weights).val(data=str(yaml), split="test", imgsz=512, batch=16, conf=0.001, iou=0.7,
+                                  plots=False, verbose=False, project=str(ROOT / "viz" / "rq1" / "_val"),
+                                  name=yaml.parent.name, exist_ok=True)
     finally:
         um.DetMetrics.update_stats = original
     out = {"images": captured, "ultralytics_glioma": {"AP50": float(r.box.ap50[GLIOMA]), "AP50-95": float(r.box.ap[GLIOMA])}}

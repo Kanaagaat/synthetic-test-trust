@@ -1,0 +1,34 @@
+{
+ "crop": 256,
+ "ngf": 64,
+ "ndf": 64,
+ "n_blocks": 9,
+ "nce_layers": [
+  0,
+  4,
+  8,
+  12,
+  16
+ ],
+ "num_patches": 256,
+ "nce_T": 0.07,
+ "netF_nc": 256,
+ "lambda_GAN": 1.0,
+ "lambda_NCE": 1.0,
+ "nce_idt": true,
+ "lr": 0.0002,
+ "beta1": 0.5,
+ "beta2": 0.999,
+ "init_gain": 0.02,
+ "n_epochs": 100,
+ "n_epochs_decay": 100,
+ "flip": true,
+ "seed": 0,
+ "sample_every": 10,
+ "snapshot_epochs": [
+  50,
+  100,
+  150
+ ],
+ "jpeg_quality": 95
+}

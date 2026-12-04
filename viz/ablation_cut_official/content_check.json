@@ -1,0 +1,8 @@
+{
+ "lost_or_moved": [],
+ "n_lost_openai": 0,
+ "n_lost_gemini": 0,
+ "rule": "more than 5 of 51 OpenAI twins lost/moved -> stop",
+ "stop": false,
+ "note": "Claude, 02.12: all 7 OpenAI sheets (51 twins) + close-ups of 0006/0007/0018/0042/0046/0053 at full resolution. 0 lost or moved. Content inside boxes is edited in several twins (not a step-0 failure): enhancement brighter in 0006/0042, fainter in 0053 and part of the 0046 ring, 0007 necrotic core lighter; outside the brain, face/neck changes on sagittal slices (0017, 0019, 0048) as in run 1."
+}

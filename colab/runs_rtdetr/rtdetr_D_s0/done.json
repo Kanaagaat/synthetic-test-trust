@@ -1,0 +1,59 @@
+{
+ "run": "rtdetr_D_s0",
+ "arch": "rtdetr",
+ "variant": "D",
+ "seed": 0,
+ "variant_info": {
+  "train_images": 945,
+  "glioma_images": 245,
+  "note": "real train without gliomas + 245 synthetic gliomas",
+  "list_sha1": "5624b1eba7b6"
+ },
+ "val_all": {
+  "mAP50": 0.8234984183167223,
+  "mAP50-95": 0.6153136717246209
+ },
+ "val_glioma": {
+  "AP50": 0.708842265208974,
+  "AP50-95": 0.503757263644014
+ },
+ "minutes_this_session": 61.4,
+ "settings": {
+  "imgsz": 512,
+  "epochs": 100,
+  "batch": 8,
+  "optimizer": "AdamW",
+  "lr0": 0.0001,
+  "lrf": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "warmup_epochs": 3.0,
+  "warmup_bias_lr": 0.0,
+  "cos_lr": false,
+  "patience": 50,
+  "deterministic": false,
+  "close_mosaic": 10,
+  "workers": 4,
+  "save_period": 25,
+  "plots": false
+ },
+ "env": {
+  "ultralytics": "8.4.190",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "gpu": "NVIDIA GeForce RTX 2060 SUPER",
+  "python": "3.13.5",
+  "os": "Windows-10-10.0.19045-SP0"
+ },
+ "pretrained": {
+  "file": "rtdetr-l.pt",
+  "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/rtdetr-l.pt",
+  "sha256": "6de60b10d4bc566f00cda0f5b4d64afe4b66d48dc9695d2171effb7859d8e73f"
+ },
+ "batch_final": 8,
+ "nan_recovery_attempts": 0,
+ "peak_gpu_memory_gb": 6.17,
+ "data_zip_sha256": "cd623030b8e613e385bc8da5ceb9e5e17acecd670ef717b74cdb164c810f5dc7",
+ "finished_utc": "2026-12-03T20:38:25+00:00"
+}

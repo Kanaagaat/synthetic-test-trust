@@ -33,6 +33,8 @@ SCENARIOS = {
     "dataset": dict(twin_labels="labels_blind", require_both=False, real_labels="dataset"),
     "visible": dict(twin_labels="labels_blind", require_both=False, real_labels="dataset_subset"),
     "samelabeler": dict(twin_labels="labels_blind", require_both=False, real_labels="blind"),
+    # 04.12.2026: real gliomas and both twin sets boxed blind by a radiologist (rq1_radiologist.py fills the cache)
+    "radiologist": dict(twin_labels="labels_radiologist", require_both=False, real_labels="radiologist"),
 }
 
 
@@ -40,7 +42,7 @@ def load(names):
     out = {}
     for scen, kw in SCENARIOS.items():
         real, syn, _ = E.build_sets(**kw)
-        sets = {"real": real, "s_test": syn, "s_test_gemini": E.swap_twins(syn, "s_test_gemini", "labels_blind")}
+        sets = {"real": real, "s_test": syn, "s_test_gemini": E.swap_twins(syn, "s_test_gemini", kw["twin_labels"])}
         data = {}
         for n in names:
             for t, items in sets.items():

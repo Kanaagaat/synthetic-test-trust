@@ -1,0 +1,8 @@
+{
+ "lost_or_moved": [],
+ "n_lost_openai": 0,
+ "n_lost_gemini": 0,
+ "rule": "more than 5 of 51 OpenAI twins lost/moved -> stop",
+ "stop": false,
+ "note": "Claude, 01.12 ~14:30: all 21 sheets viewed (51 OpenAI, 51 Gemini, 52 N1) + full-res crops of doubtful twins (st_0006, 0007, 0016, 0021, 0048, 0053) before any result of steps 1-3 was read. No tumour lost or moved. Weakened, not lost: st_0007 (dark necrotic core filled to brain grey, rim outline kept); st_0048 core lighter. Systematic: the translator lightens dark structures (necrotic cores, CSF/ventricles) toward parenchyma; Gemini twins get dimmer, less contrasted rims (sg_0025, 0035, 0042, 0052, 0053). N1: no new lesion seen on pages 1 and 4; ventricles faded in several (neg_gl_0029 nearly gone, 0006, 0007 fainter) - an anatomy change. User's own look still to come."
+}

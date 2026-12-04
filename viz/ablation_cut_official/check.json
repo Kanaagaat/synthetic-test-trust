@@ -1,0 +1,108 @@
+{
+ "n1_glioma_alarm": {
+  "n": 52,
+  "before": 0.0,
+  "after": 0.019230769230769232,
+  "rise_pp": 1.9230769230769231,
+  "only_after": 1,
+  "only_before": 0,
+  "flag_rise_over_10pp": false
+ },
+ "bonus_on_twins": {
+  "s_test": {
+   "before": {
+    "AP50": 0.9938103448275862,
+    "AP50-95": 0.5326255140500245,
+    "recall@0.25": 0.9824561403508771
+   },
+   "after": {
+    "AP50": 0.9304872327803195,
+    "AP50-95": 0.49632891642017496,
+    "recall@0.25": 0.9473684210526315
+   }
+  },
+  "s_test_gemini": {
+   "before": {
+    "AP50": 0.9948305084745762,
+    "AP50-95": 0.7138124013256752,
+    "recall@0.25": 0.9482758620689655
+   },
+   "after": {
+    "AP50": 0.995,
+    "AP50-95": 0.7135901055445354,
+    "recall@0.25": 1.0
+   }
+  }
+ },
+ "classifier_auc": {
+  "s_test/before": {
+   "auc": 0.9585994397759103,
+   "ci95": [
+    0.9346646906404242,
+    0.9792794341344285
+   ],
+   "n_real": 350,
+   "n_synthetic": 51,
+   "n_groups": 245,
+   "brightest_bin_auc": 0.07764705882352942
+  },
+  "s_test/after": {
+   "auc": 0.9155182072829131,
+   "ci95": [
+    0.8707610295654024,
+    0.9543271778726377
+   ],
+   "n_real": 350,
+   "n_synthetic": 51,
+   "n_groups": 245,
+   "brightest_bin_auc": 0.07036414565826331
+  },
+  "s_test_gemini/before": {
+   "auc": 0.9984313725490196,
+   "ci95": [
+    0.9944236605518109,
+    1.0
+   ],
+   "n_real": 350,
+   "n_synthetic": 51,
+   "n_groups": 245,
+   "brightest_bin_auc": 0.829859943977591
+  },
+  "s_test_gemini/after": {
+   "auc": 0.9971988795518207,
+   "ci95": [
+    0.9934528131467256,
+    0.9996774339543354
+   ],
+   "n_real": 350,
+   "n_synthetic": 51,
+   "n_groups": 245,
+   "brightest_bin_auc": 0.031316526610644255
+  }
+ },
+ "n_real_gliomas": 350,
+ "median_abs_change": {
+  "real_test_gl": 4.153961181640625,
+  "s_test": 7.030952453613281,
+  "s_test_gemini": 8.43075942993164,
+  "s_test_neg_gl": 5.7350921630859375
+ },
+ "where_change": {
+  "s_test": {
+   "in_abs": 9.469486531986531,
+   "out_abs": 10.837827343716295,
+   "in_shift": 3.45175983436853,
+   "out_shift": 4.528242717827777,
+   "ratio_in_out_median": 0.8252229073032766,
+   "flag_tumour_edited_more": false
+  },
+  "s_test_gemini": {
+   "in_abs": 16.72657450076805,
+   "out_abs": 14.861092854767998,
+   "in_shift": -16.44751664106503,
+   "out_shift": -14.454848412213622,
+   "ratio_in_out_median": 1.0872623229682246,
+   "flag_tumour_edited_more": false
+  }
+ }
+}

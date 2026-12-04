@@ -8,7 +8,9 @@ by a general-purpose image generator replace a real test set for brain-MRI tumor
 **Main result.** Used to choose one of 18 YOLO11n detectors, either synthetic test picked models that
 missed 12-19 more of every 100 annotated glioma boxes (confidence 0.25) on held-out real images than the
 model picked by the real test. The error was driven by the candidates trained only on synthetic gliomas;
-without them the cost fell to 3-5 boxes and was uncertain (finding 5 below).
+without them the cost fell to 3-5 boxes and was uncertain (finding 5 below). With a second detector
+architecture (RT-DETR-l) the synthetic tests again missed that the synthetic-only regime is much worse on
+real images (finding 8).
 
 > **All images under `generated/` are AI-generated** (OpenAI gpt-image; the second S-test: Google Gemini).
 > They are not patient data and must not be used for any clinical purpose.
@@ -74,9 +76,29 @@ real/twin pairs (202 images).
    full data, and cannot replace real gliomas.
 7. A logistic regression separates synthetic from real images with AUC 0.98; we found no sign that the
    synthetic images copy their references or the validation/test images.
+8. Second architecture (added 03.12.2026; recipe, primary outcome and decision rule fixed before training):
+   RT-DETR-l in four regimes (A_full, A_low, C_low, D; 3 seeds), trained on a local RTX 2060 SUPER. The
+   pre-registered outcome replicates: D is worse than A_full on the real test (AP50 -0.237 [-0.371, -0.107])
+   but level with it on the S-test (S-test - real difference of this contrast +0.236 [+0.106, +0.371]); the
+   same holds for recall, on the Gemini S-test and with one annotator. Every RT-DETR regime scores near the
+   S-test ceiling (AP50 0.96-0.99) and the S-test hardly ranks them (Kendall tau about 0 over 41
+   checkpoints); D lies below the real range of the never-synthetic RT-DETR models, so its residual beyond
+   scale compression cannot be estimated without extrapolation. For this architecture the ceiling alone may
+   hide D's drop (`viz/rtdetr/summary.json`).
+9. Repeated Gemini heads: 13 Gemini twins share one head (and two more pairs share one). Keeping one twin
+   per head (38 pairs) leaves the conclusions about ranking, D and the selection cost unchanged, for every
+   choice of the kept twin (`viz/gemini_template_check.json`, `viz/gemini_template_reps.json`).
+10. Translation ablation: passing the twins through an unpaired CUT translator "synthetic -> look of real"
+    (trained on training images only, two configurations) kept every tumor but did not remove the
+    fingerprint (classifier AUC 0.92-1.00) and did not change D's residual (`viz/ablation_cut*/`).
 
-The scope is one training generator (two for the S-test), one prompt, one dataset and one detector. A
-paper with the title above is in preparation.
+The scope is one training generator (two for the S-test), one prompt, one dataset and two detector
+architectures (RT-DETR-l only in four regimes). A radiologist also read the real gliomas and both sets of
+twins blind; the reading code is included (`scripts/radiologist_*.py`, `scripts/rq1_radiologist.py`, box
+scenario `radiologist`), while the reader's boxes, ratings and every result computed from them will be added
+with the reader's consent. Until then, the `radiologist` scenario of `regret_annotator.py`,
+`tau_split_half.py --scenario radiologist`, `rq1_radiologist.py`, `rtdetr_radiologist.py` and
+`gemini_template_check.py` cannot be run. A paper with the title above is in preparation.
 
 ## Repository layout
 
@@ -100,7 +122,11 @@ generated/
   real_test_blind/         blind re-annotation of the real test gliomas by the same annotator (one-annotator scenario)
   pilot*/                  prompt pilots (not used in the experiments)
 colab/                     training notebook (Colab, T4) and its code;
-                           runs_*/<run>/ = args.yaml, results.csv, done.json (weights: see Releases)
+                           runs_*/<run>/ = args.yaml, results.csv, done.json (YOLO11n weights: see Releases);
+                           runs_pc/ = control rerun of A_full_s0 on the PC; runs_rtdetr/ = the 12 RT-DETR runs
+                           (their weights are not released yet)
+pc/                        scripts run on the local GPU: train_local.py (PC control and RT-DETR training),
+                           eval_rtdetr_pc.py and rtdetr_check_pc.py (RT-DETR evaluation), cut_translate.py
 scripts/                   all code
 viz/                       results: rq1_many/summary.json, selfgen.json (and *_s_test_gemini.json for the
                            Gemini S-test), rq1_many/visible_control.json, regret.json (model-selection cost),
@@ -108,6 +134,8 @@ viz/                       results: rq1_many/summary.json, selfgen.json (and *_s
                            regret_annotator.json (selection cost under three box scenarios),
                            regret_score_average.json (selection by the mean of both S-tests),
                            neg_probe/analysis.json (synthetic negatives),
+                           rtdetr/ (second architecture), pc_control.json, gemini_template_*.json
+                           (without repeated Gemini heads), ablation_cut*/ (translation ablation),
                            rq3_classifier.json, leak_check.json, batch_table.csv, figures (viz/article/),
                            contact sheets
 ```
@@ -144,7 +172,7 @@ Python 3.13; `pip install -r requirements.txt`. All scripts are run from the rep
    python scripts/rq1_visible_control.py
    python scripts/regret.py
    python scripts/tau_split_half.py   # real-vs-real baseline for Kendall tau (cached stats only)
-   python scripts/regret_annotator.py # selection cost under three box scenarios (cached stats only)
+   python scripts/regret_annotator.py # selection cost under the box scenarios (cached stats only)
    python scripts/regret.py --average-scores   # selection by the mean of both S-test scores
    ```
    Synthetic negatives (generation needs the Codex CLI as in step 2; review by eye before any model is run):
@@ -157,8 +185,27 @@ Python 3.13; `pip install -r requirements.txt`. All scripts are run from the rep
 7. **Synthetic data analysis:** `python scripts/rq3_classifier.py`, `python scripts/batch_table.py`,
    `python scripts/leak_check.py`.
 
+8. **Without repeated Gemini heads** (cached stats, plus new evaluation runs on the reduced sets):
+   `python scripts/gemini_template_check.py`, then `python scripts/gemini_template_reps.py`. The clusters of
+   repeated heads are found with the tumor masked by the radiologist's boxes, so this step needs the reader's boxes.
+9. **Second architecture and PC control** (local NVIDIA GPU; `pc/train_local.py` documents the recipe):
+   ```bash
+   python pc/train_local.py --zip rq2_data.zip                        # PC control: A_full seed 0 -> runs/A_full_s0_pc
+   python pc/train_local.py --zip rq2_data.zip --arch rtdetr          # RT-DETR-l: A_full D A_low C_low x seeds 0-2
+   python scripts/pc_control.py                                       # PC control vs the Colab seeds
+   python scripts/rtdetr_check.py                                     # RT-DETR analysis (or pc/eval_rtdetr_pc.py
+                                                                      # + pc/rtdetr_check_pc.py on the PC)
+   ```
+   `rq2_data.zip` is made by `scripts/pack_colab.py`. RT-DETR is evaluated with Ultralytics' `RTDETR()`
+   validator (`eval_tests.detector` picks it); loaded through `YOLO()` its numbers would be silently wrong.
+10. **Translation ablation:** `python scripts/pack_cut_inputs.py`, `python pc/cut_translate.py --zip
+    rq2_data.zip --inputs cut_inputs.zip [--official]` on the GPU, then `python scripts/ablation_cut.py
+    [--official] ingest|sheet|content|check|eval|analyze`.
+
 The control run `colab/runs_ctrl/A_full_s0_ctrl` repeats `A_full_s0` in a new Colab session; its training
-curves and weights are identical to the original.
+curves and weights are identical to the original. The PC control run `colab/runs_pc/A_full_s0_pc` behaves
+like another seed of A_full rather than a reproduction of the Colab run (`viz/pc_control.json`), so models
+trained on the PC are compared only with each other.
 
 ## Licenses
 
@@ -166,7 +213,7 @@ curves and weights are identical to the original.
 - Synthetic images, boxes, manifest and results: CC BY 4.0.
 - Real images in `data/subset_v1/`: CC0, from the Kaggle dataset above (Ahmed Sorour).
 - Model weights (`weights/`, release assets) are fine-tuned from Ultralytics YOLO11n and follow the
-  Ultralytics license (AGPL-3.0).
+  Ultralytics license (AGPL-3.0); the same holds for RT-DETR-l weights if they are released.
 
 ## Acknowledgments
 

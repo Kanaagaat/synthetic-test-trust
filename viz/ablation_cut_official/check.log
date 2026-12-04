@@ -1,0 +1,108 @@
+Ultralytics 8.4.190 🚀 Python-3.14.2 torch-2.15.0 CPU (Apple M4)
+YOLO11n summary (fused): 101 layers, 2,597,537 parameters, 0 gradients, 6.4 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 179.6±79.8 MB/s, size: 43.5 KB)
+
+[K[34m[1mval: [0mScanning datasets/cut_n1_cutf/labels/test... 104 images, 52 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 104/104 6.3Kit/s 0.0s
+[34m[1mval: [0mNew cache created: datasets/cut_n1_cutf/labels/test.cache
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 14% ━╸────────── 1/7 1.4s/it 0.4s<8.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 28% ━━━───────── 2/7 1.5it/s 0.7s<3.2s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 42% ━━━━━─────── 3/7 1.9it/s 1.1s<2.1s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 57% ━━━━━━╸───── 4/7 2.4it/s 1.3s<1.2s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 71% ━━━━━━━━╸─── 5/7 2.8it/s 1.6s<0.7s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 85% ━━━━━━━━━━── 6/7 3.0it/s 1.9s<0.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 7/7 3.4it/s 2.0s
+                   all        104         59      0.834       0.78      0.856      0.609
+Speed: 0.3ms preprocess, 18.4ms inference, 0.0ms loss, 0.1ms postprocess per image
+Ultralytics 8.4.190 🚀 Python-3.14.2 torch-2.15.0 CPU (Apple M4)
+YOLO11n summary (fused): 101 layers, 2,597,537 parameters, 0 gradients, 6.4 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 230.7±34.8 MB/s, size: 47.8 KB)
+
+[K[34m[1mval: [0mScanning datasets/cut_twins_s_test_cutf/labels/test... 51 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 51/51 8.4Kit/s 0.0s
+[34m[1mval: [0mNew cache created: datasets/cut_twins_s_test_cutf/labels/test.cache
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 25% ━━━───────── 1/4 1.0it/s 0.3s<3.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 2/4 1.8it/s 0.6s<1.1s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 75% ━━━━━━━━━─── 3/4 2.3it/s 0.9s<0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 4/4 4.3it/s 0.9s
+                   all         51         57      0.911      0.895       0.93      0.496
+Speed: 0.1ms preprocess, 17.2ms inference, 0.0ms loss, 0.1ms postprocess per image
+Ultralytics 8.4.190 🚀 Python-3.14.2 torch-2.15.0 CPU (Apple M4)
+YOLO11n summary (fused): 101 layers, 2,597,537 parameters, 0 gradients, 6.4 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 230.0±53.0 MB/s, size: 52.2 KB)
+
+[K[34m[1mval: [0mScanning datasets/cut_twins_s_test_gemini_cutf/labels/test... 51 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 51/51 7.5Kit/s 0.0s
+[34m[1mval: [0mNew cache created: datasets/cut_twins_s_test_gemini_cutf/labels/test.cache
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 25% ━━━───────── 1/4 1.1it/s 0.3s<2.7s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 2/4 1.8it/s 0.6s<1.1s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 75% ━━━━━━━━━─── 3/4 2.4it/s 0.8s<0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 4/4 4.4it/s 0.9s
+                   all         51         58          1      0.989      0.995      0.714
+Speed: 0.1ms preprocess, 16.5ms inference, 0.0ms loss, 0.1ms postprocess per image
+{
+ "n1_glioma_alarm": {
+  "n": 52,
+  "before": 0.0,
+  "after": 0.019230769230769232,
+  "rise_pp": 1.9230769230769231,
+  "only_after": 1,
+  "only_before": 0,
+  "flag_rise_over_10pp": false
+ },
+ "bonus_on_twins": {
+  "s_test": {
+   "before": {
+    "AP50": 0.9938103448275862,
+    "AP50-95": 0.5326255140500245,
+    "recall@0.25": 0.9824561403508771
+   },
+   "after": {
+    "AP50": 0.9304872327803195,
+    "AP50-95": 0.49632891642017496,
+    "recall@0.25": 0.9473684210526315
+   }
+  },
+  "s_test_gemini": {
+   "before": {
+    "AP50": 0.9948305084745762,
+    "AP50-95": 0.7138124013256752,
+    "recall@0.25": 0.9482758620689655
+   },
+   "after": {
+    "AP50": 0.995,
+    "AP50-95": 0.7135901055445354,
+    "recall@0.25": 1.0
+   }
+  }
+ },
+ "n_real_gliomas": 350,
+ "median_abs_change": {
+  "real_test_gl": 4.153961181640625,
+  "s_test": 7.030952453613281,
+  "s_test_gemini": 8.43075942993164,
+  "s_test_neg_gl": 5.7350921630859375
+ },
+ "where_change": {
+  "s_test": {
+   "in_abs": 9.469486531986531,
+   "out_abs": 10.837827343716295,
+   "in_shift": 3.45175983436853,
+   "out_shift": 4.528242717827777,
+   "ratio_in_out_median": 0.8252229073032766,
+   "flag_tumour_edited_more": false
+  },
+  "s_test_gemini": {
+   "in_abs": 16.72657450076805,
+   "out_abs": 14.861092854767998,
+   "in_shift": -16.44751664106503,
+   "out_shift": -14.454848412213622,
+   "ratio_in_out_median": 1.0872623229682246,
+   "flag_tumour_edited_more": false
+  }
+ }
+}
+AUC s_test/before          0.959 [0.935, 0.979]  brightest-bin 0.078
+AUC s_test/after           0.916 [0.871, 0.954]  brightest-bin 0.070
+AUC s_test_gemini/before   0.998 [0.994, 1.0]  brightest-bin 0.830
+AUC s_test_gemini/after    0.997 [0.993, 1.0]  brightest-bin 0.031

@@ -1,0 +1,105 @@
+{
+ "note": "descriptive diagnostic, same as run 1's exploratory block; not pre-registered; computed 02.12 after steps 1-2 of run 2 were read",
+ "cut/s_test/before": {
+  "auc_without_extreme_bins": 0.944,
+  "ci95": [
+   0.903,
+   0.978
+  ],
+  "single_feature_auc": {
+   "bg_mean": 0.237,
+   "brain_std": 0.298,
+   "brain_mean": 0.435,
+   "edge_var": 0.508,
+   "grad_p90": 0.477,
+   "hist_0": 0.505,
+   "hist_14": 0.139,
+   "hist_15": 0.078
+  }
+ },
+ "cut/s_test/after": {
+  "auc_without_extreme_bins": 0.843,
+  "ci95": [
+   0.791,
+   0.895
+  ],
+  "single_feature_auc": {
+   "bg_mean": 0.556,
+   "brain_std": 0.482,
+   "brain_mean": 0.532,
+   "edge_var": 0.51,
+   "grad_p90": 0.484,
+   "hist_0": 0.294,
+   "hist_14": 0.215,
+   "hist_15": 0.005
+  }
+ },
+ "cut/s_test_gemini/before": {
+  "auc_without_extreme_bins": 0.998,
+  "ci95": [
+   0.993,
+   1.0
+  ],
+  "single_feature_auc": {
+   "bg_mean": 0.16,
+   "brain_std": 0.768,
+   "brain_mean": 0.879,
+   "edge_var": 1.0,
+   "grad_p90": 0.989,
+   "hist_0": 0.185,
+   "hist_14": 0.857,
+   "hist_15": 0.83
+  }
+ },
+ "cut/s_test_gemini/after": {
+  "auc_without_extreme_bins": 0.997,
+  "ci95": [
+   0.993,
+   0.999
+  ],
+  "single_feature_auc": {
+   "bg_mean": 0.541,
+   "brain_std": 0.395,
+   "brain_mean": 0.536,
+   "edge_var": 0.895,
+   "grad_p90": 0.748,
+   "hist_0": 0.347,
+   "hist_14": 0.048,
+   "hist_15": 0.0
+  }
+ },
+ "cutf/s_test/after": {
+  "auc_without_extreme_bins": 0.779,
+  "ci95": [
+   0.714,
+   0.847
+  ],
+  "single_feature_auc": {
+   "bg_mean": 0.508,
+   "brain_std": 0.594,
+   "brain_mean": 0.602,
+   "edge_var": 0.605,
+   "grad_p90": 0.625,
+   "hist_0": 0.371,
+   "hist_14": 0.409,
+   "hist_15": 0.07
+  }
+ },
+ "cutf/s_test_gemini/after": {
+  "auc_without_extreme_bins": 0.993,
+  "ci95": [
+   0.985,
+   0.999
+  ],
+  "single_feature_auc": {
+   "bg_mean": 0.606,
+   "brain_std": 0.578,
+   "brain_mean": 0.643,
+   "edge_var": 0.968,
+   "grad_p90": 0.909,
+   "hist_0": 0.359,
+   "hist_14": 0.485,
+   "hist_15": 0.031
+  }
+ }
+}

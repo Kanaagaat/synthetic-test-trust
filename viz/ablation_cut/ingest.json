@@ -1,0 +1,31 @@
+{
+ "zip": "cut_results.zip",
+ "zip_sha256": "26712d80caa714b2d2ba0ce76f6e45308ad48ed9ba66a5af3ab190f42fb1fb99",
+ "sets": {
+  "s_test": 51,
+  "s_test_gemini": 51,
+  "s_test_neg_gl": 52,
+  "train_full": 245,
+  "train_low": 182,
+  "real_test_gl": 52
+ },
+ "problems": [],
+ "env": {
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "gpu": "NVIDIA GeForce RTX 2060 SUPER",
+  "numpy": "2.5.4",
+  "pillow": "13.0.0",
+  "python": "3.13.5",
+  "os": "Windows-10-10.0.19045-SP0",
+  "argv": [
+   "cut_translate.py",
+   "--zip",
+   "rq2_data.zip",
+   "--inputs",
+   "cut_inputs.zip"
+  ]
+ },
+ "training_minutes_last_session": 749.6
+}

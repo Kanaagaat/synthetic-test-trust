@@ -2,6 +2,8 @@
 of another real test of the same size?
 
     .venv/bin/python scripts/tau_split_half.py [--splits 1000]   # cached per-image stats of eval_many.py only
+    .venv/bin/python scripts/tau_split_half.py --scenario radiologist   # boxes of the radiologist (04.12.2026;
+                                                                        # cache of rq1_radiologist.py)
 
 The paper reports Kendall tau_b between the real test and the S-test on the full, image-paired sets
 (0.23 for AP50 over 72 models). A low tau can come from the synthetic test, or simply from a small test:
@@ -20,11 +22,12 @@ ranking worse than a real half of the same size does). Ranges are 2.5-97.5% over
 the statistic over random halvings of this one test, not a confidence interval for the population.
 
 Pools as in regret.py: all72 (the paper's RQ1 set), best18, and both without D.
-Output: viz/tau_split_half.json, printed summary.
+Output: viz/tau_split_half.json (dataset scenario) or viz/tau_split_half_<scenario>.json, printed summary.
 """
 import argparse
 import json
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -48,6 +51,28 @@ def scores(names, data, test, idx):
     return out
 
 
+def load_scenario(scen):
+    """As regret.load(), for another box scenario of regret_annotator.py (its cached per-image stats)."""
+    import regret_annotator as RA
+    models = [m for m in M.find_models([R.ROOT / r for r in R.RUNS]) if m["variant"] != "bonus"]
+    kw = RA.SCENARIOS[scen]
+    real, syn, _ = E.build_sets(**kw)
+    sets = {"real": real, "s_test": syn, "s_test_gemini": E.swap_twins(syn, "s_test_gemini", kw["twin_labels"])}
+    data = {}
+    for m in models:
+        for t, items in sets.items():
+            cache = M.OUT / "stats" / f"{m['name'].replace('@', '__')}__{scen}_{t}.json"
+            if not cache.exists():
+                raise SystemExit(f"missing cache {cache.name}: run rq1_radiologist.py first")
+            st = json.loads(cache.read_text())["images"]
+            rec = [E.glioma_record(st[x["img"].name]) for x in items]
+            data[m["name"], t] = {"rec": rec, "n_gt": np.array([r["n_gt"] for r in rec])}
+    groups = defaultdict(list)
+    for i, x in enumerate(real):
+        groups[x["group"]].append(i)
+    return models, real, data, groups
+
+
 def rng_range(v):
     v = np.asarray(v, float)
     return [float(np.nanpercentile(v, 2.5)), float(np.nanpercentile(v, 97.5))]
@@ -56,9 +81,10 @@ def rng_range(v):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--splits", type=int, default=1000)
+    ap.add_argument("--scenario", default="dataset", choices=("dataset", "radiologist"))
     args = ap.parse_args()
     rng = np.random.default_rng(1)
-    models, real, data, groups = R.load()
+    models, real, data, groups = R.load() if args.scenario == "dataset" else load_scenario(args.scenario)
     pools = {"all72": [m["name"] for m in models if m["epochs"] is None or m["epochs"] >= 25],
              "best18": [m["name"] for m in models if m["ckpt"] == "best"]}
     pools["all60_noD"] = [n for n in pools["all72"] if R.variant_of(n) != "D"]
@@ -100,7 +126,10 @@ def main():
         if (it + 1) % 100 == 0:
             print(f"  {it + 1}/{args.splits} splits", flush=True)
 
-    out = {"set": "dataset scenario (real test with dataset boxes; S-tests with blind twin boxes), image-paired",
+    desc = {"dataset": "dataset scenario (real test with dataset boxes; S-tests with blind twin boxes), image-paired",
+            "radiologist": "radiologist scenario (real gliomas and both twin sets boxed blind by the radiologist; "
+                           "the 2 real gliomas the rater could not see dropped with their twins), image-paired"}
+    out = {"set": desc[args.scenario],
            "n_images": len(real), "n_groups": len(groups), "n_glioma_groups": len(strata[0]),
            "splits": args.splits, "glioma_boxes_in_half_A_range": [min(n_gl_a), max(n_gl_a)],
            "range_note": "2.5-97.5% over random stratified halvings, not a CI for the population",
@@ -121,7 +150,7 @@ def main():
                                                 "share_of_splits_below_0": float(np.mean(diff[ok] < 0))}
             po[k] = e
         out["pools"][p] = po
-    path = E.ROOT / "viz" / "tau_split_half.json"
+    path = E.ROOT / "viz" / ("tau_split_half.json" if args.scenario == "dataset" else f"tau_split_half_{args.scenario}.json")
     path.write_text(json.dumps(out, indent=1))
     print("wrote", path)
 

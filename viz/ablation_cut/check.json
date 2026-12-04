@@ -1,0 +1,144 @@
+{
+ "n1_glioma_alarm": {
+  "n": 52,
+  "before": 0.0,
+  "after": 0.0,
+  "rise_pp": 0.0,
+  "only_after": 0,
+  "only_before": 0,
+  "flag_rise_over_10pp": false
+ },
+ "bonus_on_twins": {
+  "s_test": {
+   "before": {
+    "AP50": 0.9938103448275862,
+    "AP50-95": 0.5326255140500245,
+    "recall@0.25": 0.9824561403508771
+   },
+   "after": {
+    "AP50": 0.9733340887194843,
+    "AP50-95": 0.5122880900640808,
+    "recall@0.25": 0.9473684210526315
+   }
+  },
+  "s_test_gemini": {
+   "before": {
+    "AP50": 0.9948305084745762,
+    "AP50-95": 0.7138124013256752,
+    "recall@0.25": 0.9482758620689655
+   },
+   "after": {
+    "AP50": 0.995,
+    "AP50-95": 0.7192416031146234,
+    "recall@0.25": 0.9827586206896551
+   }
+  }
+ },
+ "classifier_auc": {
+  "s_test/before": {
+   "auc": 0.9585994397759103,
+   "ci95": [
+    0.9346646906404242,
+    0.9792794341344285
+   ],
+   "n_real": 350,
+   "n_synthetic": 51,
+   "n_groups": 245,
+   "brightest_bin_auc": 0.07764705882352942
+  },
+  "s_test/after": {
+   "auc": 0.9540056022408964,
+   "ci95": [
+    0.9190153149266609,
+    0.9806009720127368
+   ],
+   "n_real": 350,
+   "n_synthetic": 51,
+   "n_groups": 245,
+   "brightest_bin_auc": 0.005266106442577031
+  },
+  "s_test_gemini/before": {
+   "auc": 0.9984313725490196,
+   "ci95": [
+    0.9944236605518109,
+    1.0
+   ],
+   "n_real": 350,
+   "n_synthetic": 51,
+   "n_groups": 245,
+   "brightest_bin_auc": 0.829859943977591
+  },
+  "s_test_gemini/after": {
+   "auc": 0.9985994397759104,
+   "ci95": [
+    0.9967562291234088,
+    0.9998024169896836
+   ],
+   "n_real": 350,
+   "n_synthetic": 51,
+   "n_groups": 245,
+   "brightest_bin_auc": 0.0
+  }
+ },
+ "n_real_gliomas": 350,
+ "median_abs_change": {
+  "real_test_gl": 2.807401657104492,
+  "s_test": 6.009578704833984,
+  "s_test_gemini": 9.820655822753906,
+  "s_test_neg_gl": 5.383844375610352
+ },
+ "where_change": {
+  "s_test": {
+   "in_abs": 7.511511283337132,
+   "out_abs": 9.012599376069236,
+   "in_shift": 3.318759936406995,
+   "out_shift": 2.0714244604316545,
+   "ratio_in_out_median": 0.880665150380446,
+   "flag_tumour_edited_more": false
+  },
+  "s_test_gemini": {
+   "in_abs": 17.560706860706862,
+   "out_abs": 17.11510148933857,
+   "in_shift": -17.439293139293138,
+   "out_shift": -16.80448354583715,
+   "ratio_in_out_median": 1.0260358007018462,
+   "flag_tumour_edited_more": false
+  }
+ },
+ "exploratory_auc_without_extreme_bins": {
+  "dropped": [
+   "hist_0",
+   "hist_14",
+   "hist_15"
+  ],
+  "note": "diagnostic added after steps 1-2 were read; not pre-registered",
+  "s_test/before": {
+   "auc": 0.9443697478991596,
+   "ci95": [
+    0.902769756178918,
+    0.9784261850912743
+   ]
+  },
+  "s_test/after": {
+   "auc": 0.8433053221288516,
+   "ci95": [
+    0.7908006568720855,
+    0.8951388448862961
+   ]
+  },
+  "s_test_gemini/before": {
+   "auc": 0.9980392156862745,
+   "ci95": [
+    0.9933117998562881,
+    1.0
+   ]
+  },
+  "s_test_gemini/after": {
+   "auc": 0.9968627450980392,
+   "ci95": [
+    0.9926326544424147,
+    0.9992939527141059
+   ]
+  }
+ }
+}
