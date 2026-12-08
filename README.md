@@ -6,9 +6,9 @@ Code, synthetic data and results of a paired study that started from the questio
 by a general-purpose image generator replace a real test set for brain-MRI tumor detection?**
 
 **Main result.** Used to choose one of 18 YOLO11n detectors, either synthetic test picked models that
-missed 12-19 more of every 100 annotated glioma boxes (confidence 0.25) on held-out real images than the
+missed 12–19 more of every 100 annotated glioma boxes (confidence 0.25) on held-out real images than the
 model picked by the real test. The error was driven by the candidates trained only on synthetic gliomas;
-without them the cost fell to 3-5 boxes and was uncertain (finding 5 below). With a second detector
+without them the cost fell to 3–5 boxes and was uncertain (finding 5 below). With a second detector
 architecture (RT-DETR-l) the synthetic tests again missed that the synthetic-only regime is much worse on
 real images (finding 8).
 
@@ -19,7 +19,8 @@ real images (finding 8).
 
 - **Data.** A fixed 1,350-image subset (train/val/test = 945/202/203) of the public Kaggle dataset
   [MRI for Brain Tumor with Bounding Boxes](https://www.kaggle.com/datasets/ahmedsorour1/mri-for-brain-tumor-with-bounding-boxes)
-  (CC0): glioma, meningioma, pituitary tumor and tumor-free 2D slices, split by leakage groups.
+  (listed on Kaggle under CC0; its images come from earlier public datasets, see [Licenses](#licenses)):
+  glioma, meningioma, pituitary tumor and tumor-free 2D slices, split by leakage groups.
 - **S-test.** For each of the 52 real glioma test images, one synthetic *twin* was generated from that
   image (same plane, tumor type, size and number of tumors; different anatomy and location). The S-test
   is the real test with every glioma image replaced by its twin; all other images are unchanged. Twin
@@ -58,17 +59,17 @@ real/twin pairs (202 images).
    (residual over never-synthetic models of equal real performance: AP50 +0.11, recall +0.22). The
    Gemini S-test gives a residual at least as large (AP50 +0.11, recall +0.31), so there is no evidence
    that the bias is tied to the generator of the training images.
-4. Synthetic negatives (added 30.11.2026; analysis fixed before the images were generated): on 52
+4. Synthetic negatives (added 30 November 2026; analysis fixed before the images were generated): on 52
    OpenAI-generated tumor-free twins of the test gliomas, the three synthetic-only detectors (D) produced
    no glioma detection at confidence 0.25, so a generated look alone does not trigger them. Adding these
    images to the S-test raised the AP50-based selection cost from 19.5 to 21.9 missed boxes per 100
-   instead of lowering it; replacing the 45 real tumor-free test images by their twins changed nothing.
-   Never-synthetic models placed pituitary boxes on the normal gland in 10-16% of the generated
-   tumor-free T1c slices, synthetic-trained ones in 0-3% (the dataset has no real tumor-free T1c images).
+   (on this analysis' own 1,000 splits, hence 19.5 rather than the 19.2 of finding 5) instead of lowering it; replacing the 45 real tumor-free test images by their twins changed nothing.
+   Never-synthetic models placed pituitary boxes on the normal gland in 10–16% of the generated
+   tumor-free T1c slices, synthetic-trained ones in 0–3% (the dataset has no real tumor-free T1c images).
 5. Cost of choosing a model by a synthetic test: picking one of the 18 trained detectors by either
-   S-test, instead of the real test, selects a model that misses 12-19 more of every 100 glioma boxes on
-   held-out real images (stratified split-half, 1,000 splits; worse in 95-100% of splits). Without the
-   synthetic-only regime D among the candidates the cost falls to 3-5 and is uncertain. With one
+   S-test, instead of the real test, selects a model that misses 12–19 more of every 100 glioma boxes on
+   held-out real images (stratified split-half, 1,000 splits; worse in 95–100% of splits). Without the
+   synthetic-only regime D among the candidates the cost falls to 3–5 and is uncertain. With one
    annotator for real and synthetic boxes (45 pairs), the cost of choosing by AP50 falls to 13 and 5,
    while the cost of choosing by recall stays at 15 and 17 (`viz/regret_annotator.json`). Counted per
    annotated box, not per patient (the dataset has no patient IDs).
@@ -76,21 +77,21 @@ real/twin pairs (202 images).
    full data, and cannot replace real gliomas.
 7. A logistic regression separates synthetic from real images with AUC 0.98; we found no sign that the
    synthetic images copy their references or the validation/test images.
-8. Second architecture (added 03.12.2026; recipe, primary outcome and decision rule fixed before training):
+8. Second architecture (added 3 December 2026; recipe, primary outcome and decision rule fixed before training):
    RT-DETR-l in four regimes (A_full, A_low, C_low, D; 3 seeds), trained on a local RTX 2060 SUPER. The
-   pre-registered outcome replicates: D is worse than A_full on the real test (AP50 -0.237 [-0.371, -0.107])
-   but level with it on the S-test (S-test - real difference of this contrast +0.236 [+0.106, +0.371]); the
+   pre-registered outcome replicates: D is worse than A_full on the real test (AP50 −0.237 [−0.371, −0.107])
+   but level with it on the S-test (S-test − real difference of this contrast +0.236 [+0.106, +0.371]); the
    same holds for recall, on the Gemini S-test and with one annotator. Every RT-DETR regime scores near the
-   S-test ceiling (AP50 0.96-0.99) and the S-test hardly ranks them (Kendall tau about 0 over 41
+   S-test ceiling (AP50 0.96–0.99) and the S-test hardly ranks them (Kendall τ about 0 over 41
    checkpoints); D lies below the real range of the never-synthetic RT-DETR models, so its residual beyond
    scale compression cannot be estimated without extrapolation. For this architecture the ceiling alone may
    hide D's drop (`viz/rtdetr/summary.json`).
 9. Repeated Gemini heads: 13 Gemini twins share one head (and two more pairs share one). Keeping one twin
    per head (38 pairs) leaves the conclusions about ranking, D and the selection cost unchanged, for every
    choice of the kept twin (`viz/gemini_template_check.json`, `viz/gemini_template_reps.json`).
-10. Translation ablation: passing the twins through an unpaired CUT translator "synthetic -> look of real"
+10. Translation ablation: passing the twins through an unpaired CUT translator "synthetic → look of real"
     (trained on training images only, two configurations) kept every tumor but did not remove the
-    fingerprint (classifier AUC 0.92-1.00) and did not change D's residual (`viz/ablation_cut*/`).
+    fingerprint (classifier AUC 0.92–1.00) and did not change D's residual (`viz/ablation_cut*/`).
 
 The scope is one training generator (two for the S-test), one prompt, one dataset and two detector
 architectures (RT-DETR-l only in four regimes). A radiologist also read the real gliomas and both sets of
@@ -158,7 +159,7 @@ Python 3.13; `pip install -r requirements.txt`. All scripts are run from the rep
 3. **Boxes:** drafts with `python scripts/prelabel.py --purpose <batch>`, review with
    `python scripts/review_server.py --purpose <batch>` (local web tool).
 4. **Training:** `python scripts/build_train_sets.py`, `python scripts/pack_colab.py`, then
-   `colab/train_rq2_colab.ipynb` on a Colab T4 (Ultralytics 8.4.190, 100 epochs, seeds 0-2).
+   `colab/train_rq2_colab.ipynb` on a Colab T4 (Ultralytics 8.4.190, 100 epochs, seeds 0–2).
 5. **Weights:** download `runs_weights.zip` from the
    [release](../../releases) and unzip it in the repository root; it fills `colab/runs_*/<run>/weights/`.
    The RT-DETR-l weights are `rtdetr_weights.zip` in release v1.1 (`best.pt` of the 12 runs only; it fills
@@ -219,9 +220,22 @@ trained on the PC are compared only with each other.
 
 ## Licenses
 
-- Code (`scripts/`, `colab/`): MIT, see `LICENSE`.
+- Code (`scripts/`, `colab/`, `pc/`): MIT, see `LICENSE`.
 - Synthetic images, boxes, manifest and results: CC BY 4.0.
-- Real images in `data/subset_v1/`: CC0, from the Kaggle dataset above (Ahmed Sorour).
+- Real images in `data/subset_v1/`: a subset of the Kaggle dataset
+  [MRI for Brain Tumor with Bounding Boxes](https://www.kaggle.com/datasets/ahmedsorour1/mri-for-brain-tumor-with-bounding-boxes)
+  (Ahmed Sorour, 2024), listed there under CC0. Its description names two earlier public collections as its
+  basis, and their terms (such as attribution under CC BY 4.0) may apply to the images as well, so please
+  credit them too:
+  - [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset)
+    (Msoud Nickparvar, 2021, CC BY 4.0, doi:[10.34740/KAGGLE/DSV/2645886](https://doi.org/10.34740/KAGGLE/DSV/2645886)).
+    It combines the figshare brain tumor dataset of Jun Cheng (T1c slices, CC BY 4.0,
+    doi:[10.6084/m9.figshare.1512427](https://doi.org/10.6084/m9.figshare.1512427); Cheng et al., PLOS ONE 10(10):
+    e0140381, 2015, doi:[10.1371/journal.pone.0140381](https://doi.org/10.1371/journal.pone.0140381)), the SARTAJ
+    collection below and [Br35H :: Brain Tumor Detection 2020](https://www.kaggle.com/datasets/ahmedhamada0/brain-tumor-detection)
+    (Ahmed Hamada, 2020; data files © their original authors), from which its tumor-free images come.
+  - [Brain Tumor Classification (MRI)](https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri)
+    (Sartaj Bhuvaji et al., 2020, MIT, doi:[10.34740/KAGGLE/DSV/1183165](https://doi.org/10.34740/KAGGLE/DSV/1183165)).
 - Model weights (`weights/`, release assets) are fine-tuned from Ultralytics YOLO11n and follow the
   Ultralytics license (AGPL-3.0); the RT-DETR-l weights (release v1.1) are fine-tuned from Ultralytics
   RT-DETR-l and follow the same license.
