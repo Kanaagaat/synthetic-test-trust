@@ -8,7 +8,7 @@
 \begin{document}
 
 {\large\bfseries CSCI1409 Final Project: does adding synthetic gliomas help a YOLO detector on brain MRI?}\\[2pt]
-Kanagat Sauranbay, KBTU \quad·\quad Option B (detector)\\ Code, data, predictions: \url{https://github.com/Kanaagaat/synthetic-test-trust/tree/main/final}
+Kanagat Sauranbay, KBTU \quad·\quad Option B (detector)\\ Code, data, predictions: \url{https://github.com/Kanaagaat/synthetic-test-trust/tree/main/final} \quad·\quad notebook: \texttt{final\_project.ipynb}
 
 \textbf{What I did.} I fine-tuned a COCO-pretrained YOLO11n to find brain tumors (glioma, meningioma, pituitary) on 2D MRI
 slices and asked one question: \emph{when real glioma images are scarce (61), does adding 182 synthetic gliomas that I
@@ -52,11 +52,11 @@ threshold with the best F1 on validation (0.38--0.67 for the main models). Metri
 Regime & Training gliomas & own mAP@0.5 & own P / R & real mAP@0.5 & real P / R & gl.\ AP50 real & holdout mAP \\
 \midrule
 \textbf{A\_low} (baseline) & 61 real & 0.971 $\pm$ 0.002 & 0.915 / 0.931 & 0.904 $\pm$ 0.012 & 0.908 / 0.835 & 0.747 & 0.454 $\pm$ 0.020 \\
-\textbf{C\_low} (change) & 61 real + 182 synthetic & 0.986 $\pm$ 0.003 & 0.957 / 0.974 & 0.921 $\pm$ 0.008 & 0.930 / 0.868 & 0.785 & 0.459 $\pm$ 0.047 \\
+\textbf{C\_low} (change) & 61 real + 182 synthetic & 0.986 $\pm$ 0.003 & 0.957 / 0.974 & 0.921 $\pm$ 0.008 & 0.930 / 0.867 & 0.785 & 0.459 $\pm$ 0.047 \\
 B\_low (control) & 61 real + 182 copies & 0.971 $\pm$ 0.005 & 0.922 / 0.933 & 0.898 $\pm$ 0.004 & 0.916 / 0.839 & 0.729 & 0.436 $\pm$ 0.044 \\
-A\_full & 245 real & 0.982 $\pm$ 0.007 & 0.920 / 0.960 & 0.944 $\pm$ 0.009 & 0.913 / 0.906 & 0.858 & 0.448 $\pm$ 0.050 \\
-C\_full & 245 real + 245 synthetic & 0.987 $\pm$ 0.003 & 0.947 / 0.978 & 0.943 $\pm$ 0.005 & 0.929 / 0.906 & 0.854 & 0.478 $\pm$ 0.017 \\
-D & 245 synthetic, no real & 0.987 $\pm$ 0.007 & 0.939 / 0.986 & 0.884 $\pm$ 0.012 & 0.883 / 0.797 & 0.692 & 0.451 $\pm$ 0.037 \\
+A\_full & 245 real & 0.982 $\pm$ 0.008 & 0.920 / 0.960 & 0.944 $\pm$ 0.009 & 0.913 / 0.906 & 0.858 & 0.448 $\pm$ 0.050 \\
+C\_full & 245 real + 245 synthetic & 0.987 $\pm$ 0.003 & 0.947 / 0.978 & 0.943 $\pm$ 0.005 & 0.930 / 0.906 & 0.854 & 0.478 $\pm$ 0.017 \\
+D & 245 synthetic, no real & 0.987 $\pm$ 0.007 & 0.939 / 0.986 & 0.885 $\pm$ 0.012 & 0.883 / 0.797 & 0.692 & 0.451 $\pm$ 0.037 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -83,7 +83,7 @@ called meningioma, skull-base meningioma called pituitary), and T2/FLAIR tumors 
 every model; training tumors are contrast T1); it puts no false box on 43--45 of the 45 normal slices.
 
 \textbf{Negative result.} Model D, trained with no real glioma at all, is the \emph{worst} on real images
-(mAP@0.5 0.884, glioma AP50 0.692) but looks as good as the best on my synthetic test (0.987). My own test therefore
+(mAP@0.5 0.885, glioma AP50 0.692) but looks as good as the best on my synthetic test (0.987). My own test therefore
 cannot rank models: it would select a model that misses many more real tumors. The reason is a domain gap: the
 synthetic gliomas are easier and different from real ones, so a test built from them overstates every model and
 rewards training on the same kind of images. A second negative result: translating the synthetic images toward the

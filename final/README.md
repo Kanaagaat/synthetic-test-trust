@@ -12,6 +12,11 @@ Because my own test contains synthetic images, I also collected and boxed by han
 (118 MRI slices from open-access articles, [`final/holdout/`](holdout/README.md)); it was added after training,
 committed before its single evaluation (commit `5b42b73`) and used for no choice.
 
+**Start here: [`final/final_project.ipynb`](final_project.ipynb)** — one notebook that walks through data, splits,
+leakage check, training recipe, threshold choice, the main comparison, a by-hand recomputation of a reported number,
+one example from raw image to prediction, errors, negative results and, at the end, a demo on a new image
+(1–2 minutes on a laptop CPU; saved with its outputs).
+
 This folder is the final-project package. The rest of the repository is the larger research study it comes from
 (see the [main README](../README.md)); the folder reuses its data, synthetic images and trained weights.
 
@@ -94,14 +99,14 @@ model trained without any real glioma (D) looks as good as the best on it (see "
 | Regime | Training set | own mAP@0.5 | own P / R | real mAP@0.5 | real P / R | glioma AP50 own / real |
 |---|---|---:|---:|---:|---:|---:|
 | **A_low** | real, 61 of 245 gliomas (baseline) | 0.971 ± 0.002 | 0.915 / 0.931 | 0.904 ± 0.012 | 0.908 / 0.835 | 0.949 / 0.747 |
-| **C_low** | A_low + 182 synthetic gliomas | 0.986 ± 0.003 | 0.957 / 0.974 | 0.921 ± 0.008 | 0.930 / 0.868 | 0.976 / 0.785 |
+| **C_low** | A_low + 182 synthetic gliomas | 0.986 ± 0.003 | 0.957 / 0.974 | 0.921 ± 0.008 | 0.930 / 0.867 | 0.976 / 0.785 |
 | B_low | A_low + 182 copies of its gliomas | 0.971 ± 0.005 | 0.922 / 0.933 | 0.898 ± 0.004 | 0.916 / 0.839 | 0.944 / 0.729 |
-| A_full | all real (245 gliomas) | 0.982 ± 0.007 | 0.920 / 0.960 | 0.944 ± 0.009 | 0.913 / 0.906 | 0.972 / 0.858 |
-| C_full | A_full + 245 synthetic | 0.987 ± 0.003 | 0.947 / 0.978 | 0.943 ± 0.005 | 0.929 / 0.906 | 0.984 / 0.854 |
-| D | 245 synthetic, no real glioma | 0.987 ± 0.007 | 0.939 / 0.986 | 0.884 ± 0.012 | 0.883 / 0.797 | 0.989 / 0.692 |
+| A_full | all real (245 gliomas) | 0.982 ± 0.008 | 0.920 / 0.960 | 0.944 ± 0.009 | 0.913 / 0.906 | 0.972 / 0.858 |
+| C_full | A_full + 245 synthetic | 0.987 ± 0.003 | 0.947 / 0.978 | 0.943 ± 0.005 | 0.930 / 0.906 | 0.984 / 0.854 |
+| D | 245 synthetic, no real glioma | 0.987 ± 0.007 | 0.939 / 0.986 | 0.885 ± 0.012 | 0.883 / 0.797 | 0.989 / 0.692 |
 
 External real holdout (118 images, 73 boxes), mAP@0.5 / glioma AP50, mean over 3 seeds:
-A_low 0.454 / 0.195, **C_low 0.459 / 0.295**, B_low 0.436 / 0.236, A_full 0.448 / 0.262, C_full 0.478 / 0.336,
+A_low 0.454 / 0.195, **C_low 0.459 / 0.295**, B_low 0.436 / 0.237, A_full 0.448 / 0.262, C_full 0.478 / 0.336,
 D 0.451 / 0.356. Precision 0.53–0.59, recall 0.40–0.47 at the val thresholds; no box at all on 43–45 of the 45
 tumor-free images. Figure: `final/results/fig_main.png`.
 
@@ -139,7 +144,7 @@ confidence (column `best_conf_below_thr`): at threshold 0.25 recall rises and pr
 
 ## Negative results
 
-1. **D, no real glioma in training**: the worst model on real images (mAP@0.5 0.884, glioma AP50 0.692), but on my
+1. **D, no real glioma in training**: the worst model on real images (mAP@0.5 0.885, glioma AP50 0.692), but on my
    own synthetic test it looks as good as the best (0.987). A test made of synthetic images would pick the wrong model.
 2. **C_full vs A_full**: with all real data, synthetic gliomas add nothing (0.943 vs 0.944 on the real test).
 3. **B_low**: adding copies of the same real images does not help (0.898), so the small gain of C_low is not
@@ -184,6 +189,7 @@ Seeds, versions and hardware of every run: `final/experiments.csv`, `final/requi
 | `final/experiments.csv` | log of all 37 training runs, including those that did not help |
 | `final/weights/` | best.pt of the six main runs (A_low and C_low, seeds 0–2) |
 | `final/holdout/` | external real holdout: images, my boxes, downloaded originals, sources and licenses |
+| `final/final_project.ipynb` | the whole project in one notebook, executed, demo in the last cell |
 | `final/demo.ipynb` | one-cell inference demo on a new image |
 
 **Weights**: the six main models are in `final/weights/`; all runs are in the

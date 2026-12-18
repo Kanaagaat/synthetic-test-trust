@@ -50,7 +50,7 @@
 mAP@0.5 A\_low & 0.971 $\pm$ 0.002 & 0.904 $\pm$ 0.012 \\
 mAP@0.5 C\_low & \textbf{0.986 $\pm$ 0.003} & \textbf{0.921 $\pm$ 0.008} \\
 P / R A\_low & 0.915 / 0.931 & 0.908 / 0.835 \\
-P / R C\_low & 0.957 / 0.974 & 0.930 / 0.868 \\
+P / R C\_low & 0.957 / 0.974 & 0.930 / 0.867 \\
 glioma AP50 & 0.949 $\rightarrow$ 0.976 & 0.747 $\rightarrow$ 0.785 \\
 \midrule
 \textbf{holdout} mAP@0.5 & \multicolumn{2}{c}{0.454 $\pm$ 0.020 $\rightarrow$ 0.459 $\pm$ 0.047} \\
@@ -74,7 +74,7 @@ glioma AP50 & 0.949 $\rightarrow$ 0.976 & 0.747 $\rightarrow$ 0.785 \\
 \centering
 \includegraphics[width=0.86\linewidth]{../results/fig_main.png}
 \begin{itemize}\small
-\item \textbf{D}, trained with \emph{no} real glioma: worst on real images (0.884, glioma AP50 0.692), but looks as good as the best on my own test (0.987).
+\item \textbf{D}, trained with \emph{no} real glioma: worst on real images (0.885, glioma AP50 0.692), but looks as good as the best on my own test (0.987).
 \item External real images: every model $\approx$ 0.45. The detectors learned this dataset's look; synthetic images made from it do not widen it.
 \end{itemize}
 \end{frame}

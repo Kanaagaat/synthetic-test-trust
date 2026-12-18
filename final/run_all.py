@@ -72,7 +72,7 @@ def main(do_predict=True):
             vals = []
             for k in metrics:
                 v = [r[k] for r in rr]
-                vals += [round(st.mean(v), 4), round(st.stdev(v), 4)]  # sample std over 3 seeds
+                vals += [round(st.mean(v), 6), round(st.stdev(v), 6)]  # sample std over 3 seeds; 6 digits so that rounding to 3 is exact
             w.writerow([regime, desc, len(rr)] + vals)
     print("->", out / "runs.csv", out / "summary.csv")
 
