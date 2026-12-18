@@ -2,6 +2,9 @@
 
 *Paired evidence on candidates trained on generated images, with two general-purpose image generators.*
 
+> **CSCI1409 final project:** the course package (main comparison, saved predictions, metric recomputation,
+> error analysis, one-cell demo) is in [`final/`](final/README.md).
+
 Code, synthetic data and results of a paired study that started from the question: **can a test set made
 by a general-purpose image generator replace a real test set for brain-MRI tumor detection?**
 

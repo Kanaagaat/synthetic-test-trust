@@ -1,0 +1,161 @@
+id,class,decision,n_boxes,reason,time
+glioma_001,glioma,save,1,,2026-12-18T15:06:41
+glioma_002,glioma,save,1,,2026-12-18T15:06:47
+glioma_003,glioma,save,1,,2026-12-18T15:06:54
+glioma_004,glioma,reject,0,tumor not visible,2026-12-18T15:07:02
+glioma_005,glioma,save,1,,2026-12-18T15:07:12
+glioma_006,glioma,save,1,,2026-12-18T15:07:18
+glioma_007,glioma,save,1,,2026-12-18T15:07:23
+glioma_008,glioma,reject,0,tumor not visible,2026-12-18T15:07:30
+glioma_009,glioma,save,1,,2026-12-18T15:07:37
+glioma_010,glioma,save,1,,2026-12-18T15:07:46
+glioma_011,glioma,save,1,,2026-12-18T15:07:52
+glioma_012,glioma,save,1,,2026-12-18T15:07:57
+glioma_013,glioma,save,1,,2026-12-18T15:08:01
+glioma_014,glioma,save,1,,2026-12-18T15:08:07
+glioma_015,glioma,save,1,,2026-12-18T15:08:13
+glioma_016,glioma,save,1,,2026-12-18T15:08:18
+glioma_017,glioma,save,1,,2026-12-18T15:08:22
+glioma_018,glioma,save,1,,2026-12-18T15:08:27
+glioma_019,glioma,save,1,,2026-12-18T15:08:32
+glioma_020,glioma,save,1,,2026-12-18T15:08:37
+glioma_021,glioma,save,1,,2026-12-18T15:08:43
+glioma_022,glioma,save,1,,2026-12-18T15:08:48
+glioma_023,glioma,save,1,,2026-12-18T15:08:52
+glioma_024,glioma,save,1,,2026-12-18T15:08:58
+glioma_025,glioma,save,1,,2026-12-18T15:09:02
+glioma_026,glioma,reject,0,tumor not visible,2026-12-18T15:09:11
+glioma_027,glioma,save,1,,2026-12-18T15:09:17
+glioma_028,glioma,save,1,,2026-12-18T15:09:21
+glioma_029,glioma,reject,0,tumor not visible,2026-12-18T15:09:25
+glioma_030,glioma,save,1,,2026-12-18T15:09:29
+meningioma_001,meningioma,save,1,,2026-12-18T15:09:35
+meningioma_002,meningioma,save,1,,2026-12-18T15:09:40
+meningioma_003,meningioma,save,1,,2026-12-18T15:09:45
+meningioma_004,meningioma,save,1,,2026-12-18T15:10:08
+meningioma_005,meningioma,reject,0,tumor not visible,2026-12-18T15:10:12
+meningioma_006,meningioma,save,1,,2026-12-18T15:10:21
+meningioma_007,meningioma,save,1,,2026-12-18T15:10:27
+meningioma_008,meningioma,save,1,,2026-12-18T15:10:32
+meningioma_009,meningioma,save,1,,2026-12-18T15:10:37
+meningioma_010,meningioma,save,1,,2026-12-18T15:10:43
+meningioma_011,meningioma,save,1,,2026-12-18T15:11:03
+meningioma_012,meningioma,save,1,,2026-12-18T15:11:16
+meningioma_013,meningioma,save,1,,2026-12-18T15:11:27
+meningioma_014,meningioma,reject,0,tumor not visible,2026-12-18T15:11:30
+meningioma_015,meningioma,save,1,,2026-12-18T15:11:37
+meningioma_016,meningioma,save,1,,2026-12-18T15:11:44
+meningioma_017,meningioma,save,1,,2026-12-18T15:11:57
+meningioma_018,meningioma,save,1,,2026-12-18T15:12:02
+meningioma_019,meningioma,save,1,,2026-12-18T15:12:07
+meningioma_020,meningioma,save,1,,2026-12-18T15:12:15
+meningioma_021,meningioma,save,1,,2026-12-18T15:12:23
+meningioma_022,meningioma,save,1,,2026-12-18T15:12:31
+meningioma_023,meningioma,save,1,,2026-12-18T15:12:41
+meningioma_024,meningioma,save,1,,2026-12-18T15:12:48
+meningioma_025,meningioma,reject,0,tumor not visible,2026-12-18T15:12:50
+no_tumor_001,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:01
+no_tumor_002,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:02
+no_tumor_003,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:03
+no_tumor_004,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:04
+no_tumor_005,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:06
+no_tumor_006,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:07
+no_tumor_007,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:08
+no_tumor_008,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:09
+no_tumor_009,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:10
+no_tumor_010,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:11
+no_tumor_011,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:11
+no_tumor_012,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:12
+no_tumor_013,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:13
+no_tumor_014,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:14
+no_tumor_015,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:15
+no_tumor_016,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:15
+no_tumor_017,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:16
+no_tumor_018,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:17
+no_tumor_019,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:19
+no_tumor_020,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:21
+no_tumor_021,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:21
+no_tumor_022,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:22
+no_tumor_023,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:23
+no_tumor_024,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:23
+no_tumor_025,no_tumor,reject,0,tumor not visible,2026-12-18T15:13:24
+pituitary_001,pituitary,save,1,,2026-12-18T15:13:37
+pituitary_002,pituitary,save,1,,2026-12-18T15:13:48
+pituitary_003,pituitary,reject,0,tumor not visible,2026-12-18T15:13:56
+pituitary_004,pituitary,save,1,,2026-12-18T15:14:07
+pituitary_005,pituitary,reject,0,tumor not visible,2026-12-18T15:14:10
+pituitary_006,pituitary,reject,0,tumor not visible,2026-12-18T15:14:14
+pituitary_007,pituitary,save,1,,2026-12-18T15:14:19
+pituitary_008,pituitary,save,1,,2026-12-18T15:14:25
+pituitary_009,pituitary,save,1,,2026-12-18T15:14:31
+pituitary_010,pituitary,reject,0,tumor not visible,2026-12-18T15:14:36
+pituitary_011,pituitary,save,1,,2026-12-18T15:14:42
+pituitary_012,pituitary,reject,0,tumor not visible,2026-12-18T15:14:45
+pituitary_013,pituitary,save,1,,2026-12-18T15:14:49
+pituitary_014,pituitary,reject,0,tumor not visible,2026-12-18T15:14:52
+pituitary_015,pituitary,reject,0,tumor not visible,2026-12-18T15:14:57
+pituitary_016,pituitary,save,1,,2026-12-18T15:15:02
+pituitary_017,pituitary,reject,0,tumor not visible,2026-12-18T15:15:04
+pituitary_018,pituitary,reject,0,tumor not visible,2026-12-18T15:15:07
+pituitary_019,pituitary,reject,0,tumor not visible,2026-12-18T15:15:09
+pituitary_020,pituitary,reject,0,tumor not visible,2026-12-18T15:15:13
+pituitary_021,pituitary,save,1,,2026-12-18T15:15:27
+pituitary_022,pituitary,reject,0,tumor not visible,2026-12-18T15:15:30
+pituitary_023,pituitary,save,1,,2026-12-18T15:15:36
+pituitary_024,pituitary,reject,0,tumor not visible,2026-12-18T15:15:38
+pituitary_025,pituitary,save,1,,2026-12-18T15:15:48
+glioma_018,glioma,save,1,,2026-12-18T15:20:30
+glioma_019,glioma,save,1,,2026-12-18T15:20:31
+glioma_020,glioma,save,2,,2026-12-18T15:20:42
+glioma_021,glioma,save,1,,2026-12-18T15:20:43
+glioma_022,glioma,save,1,,2026-12-18T15:20:44
+glioma_023,glioma,save,1,,2026-12-18T15:21:06
+pituitary_002,pituitary,save,2,,2026-12-18T15:21:48
+pituitary_009,pituitary,save,1,,2026-12-18T15:23:00
+glioma_017,glioma,save,1,,2026-12-18T15:23:30
+meningioma_006,meningioma,save,1,,2026-12-18T15:23:53
+pituitary_026,pituitary,save,2,,2026-12-18T15:29:47
+pituitary_027,pituitary,save,1,,2026-12-18T15:29:52
+pituitary_028,pituitary,save,1,,2026-12-18T15:30:08
+pituitary_029,pituitary,reject,0,tumor not visible,2026-12-18T15:30:11
+pituitary_030,pituitary,save,1,,2026-12-18T15:30:32
+pituitary_031,pituitary,save,2,,2026-12-18T15:31:04
+pituitary_032,pituitary,save,1,,2026-12-18T15:31:11
+pituitary_033,pituitary,save,1,,2026-12-18T15:31:18
+pituitary_034,pituitary,save,1,,2026-12-18T15:31:25
+pituitary_035,pituitary,save,1,,2026-12-18T15:31:34
+pituitary_036,pituitary,reject,0,tumor not visible,2026-12-18T15:31:37
+pituitary_037,pituitary,save,2,,2026-12-18T15:31:47
+pituitary_038,pituitary,save,1,,2026-12-18T15:31:53
+pituitary_039,pituitary,save,1,,2026-12-18T15:32:07
+pituitary_040,pituitary,save,1,,2026-12-18T15:32:16
+no_tumor_026,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:19
+no_tumor_027,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:20
+no_tumor_028,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:22
+no_tumor_029,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:23
+no_tumor_030,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:24
+no_tumor_031,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:25
+no_tumor_032,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:27
+no_tumor_033,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:28
+no_tumor_034,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:30
+no_tumor_035,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:31
+no_tumor_036,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:33
+no_tumor_037,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:34
+no_tumor_038,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:35
+no_tumor_039,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:37
+no_tumor_040,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:39
+no_tumor_041,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:43
+no_tumor_042,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:45
+no_tumor_043,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:46
+no_tumor_044,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:48
+no_tumor_045,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:49
+no_tumor_045,no_tumor,reject,0,tumor not visible,2026-12-18T15:32:50
+pituitary_026,pituitary,save,1,,2026-12-18T15:35:12
+pituitary_027,pituitary,save,1,,2026-12-18T15:35:13
+pituitary_028,pituitary,save,1,,2026-12-18T15:35:13
+pituitary_029,pituitary,reject,0,tumor not visible,2026-12-18T15:35:21
+pituitary_030,pituitary,save,1,,2026-12-18T15:35:39
+pituitary_002,pituitary,save,1,,2026-12-18T15:36:45
+glioma_020,glioma,save,1,,2026-12-18T15:37:04
+pituitary_037,pituitary,save,1,,2026-12-18T15:37:23
+pituitary_031,pituitary,save,1,,2026-12-18T15:40:09

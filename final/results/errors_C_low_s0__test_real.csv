@@ -1,0 +1,32 @@
+id,type,image,synthetic,cls,conf,box_share_of_image,best_conf_below_thr,note,x1,y1,x2,y2
+test_real-01,missed,data/subset_v1/images/test/gl_Te_gl_0015_27df96.jpg,False,Glioma,,0.0473,0.227,,0.6016,0.3516,0.7734,0.627
+test_real-02,missed,data/subset_v1/images/test/gl_Te_gl_0195_348ca9.jpg,False,Glioma,,0.049,,predicted as Meningioma,0.4648,0.2246,0.6992,0.4336
+test_real-03,missed,data/subset_v1/images/test/gl_Tr_gl_0060_110474.jpg,False,Glioma,,0.0035,0.021,,0.3691,0.293,0.4355,0.3457
+test_real-04,missed,data/subset_v1/images/test/gl_Tr_gl_0170_7090c4.jpg,False,Glioma,,0.0062,,,0.3613,0.5078,0.4199,0.6133
+test_real-05,missed,data/subset_v1/images/test/gl_Tr_gl_0335_0252b5.jpg,False,Glioma,,0.0376,0.236,,0.4766,0.2539,0.6426,0.4805
+test_real-06,missed,data/subset_v1/images/test/gl_Tr_gl_0962_bee359.jpg,False,Glioma,,0.002,0.01,,0.375,0.5098,0.4238,0.5508
+test_real-07,missed,data/subset_v1/images/test/gl_Tr_gl_1040_d9bd43.jpg,False,Glioma,,0.036,0.01,,0.4492,0.1152,0.6543,0.291
+test_real-08,missed,data/subset_v1/images/test/gl_Tr_gl_1121_30ad59.jpg,False,Glioma,,0.0315,,,0.5977,0.2402,0.7676,0.4258
+test_real-09,missed,data/subset_v1/images/test/gl_Tr_gl_1211_07339f.jpg,False,Glioma,,0.0149,,predicted as Meningioma,0.5508,0.418,0.6797,0.5332
+test_real-10,missed,data/subset_v1/images/test/gl_gg_362_9c141d.jpg,False,Glioma,,0.0489,,,0.3691,0.4688,0.6445,0.6465
+test_real-11,missed,data/subset_v1/images/test/gl_gg_385_13aba4.jpg,False,Glioma,,0.0095,0.389,,0.2461,0.2969,0.3359,0.4023
+test_real-12,missed,data/subset_v1/images/test/gl_gg_386_192a1a.jpg,False,Glioma,,0.0114,0.14,,0.2617,0.3047,0.3789,0.4023
+test_real-13,missed,data/subset_v1/images/test/gl_gg_500_bcbf26.jpg,False,Glioma,,0.0163,0.111,,0.5254,0.2754,0.6445,0.4121
+test_real-14,missed,data/subset_v1/images/test/gl_gg_535_096cf0.jpg,False,Glioma,,0.0111,0.002,,0.3672,0.3418,0.457,0.4648
+test_real-15,missed,data/subset_v1/images/test/gl_gg_536_bcf142.jpg,False,Glioma,,0.0118,0.018,,0.3574,0.3418,0.4531,0.4648
+test_real-16,missed,data/subset_v1/images/test/gl_gg_540_38c51b.jpg,False,Glioma,,0.0372,,,0.2773,0.2539,0.4961,0.4238
+test_real-17,missed,data/subset_v1/images/test/gl_gg_543_7bda0b.jpg,False,Glioma,,0.0051,0.05,,0.5684,0.4688,0.6309,0.5508
+test_real-18,missed,data/subset_v1/images/test/gl_gg_592_536cd5.jpg,False,Glioma,,0.0203,,,0.5996,0.3809,0.7402,0.5254
+test_real-19,missed,data/subset_v1/images/test/gl_gg_594_0034dc.jpg,False,Glioma,,0.0471,0.156,,0.6016,0.3574,0.7715,0.6348
+test_real-20,missed,data/subset_v1/images/test/gl_gg_786_b23cdb.jpg,False,Glioma,,0.0151,0.009,,0.541,0.3281,0.7129,0.416
+test_real-21,missed,data/subset_v1/images/test/gl_gg_786_b23cdb.jpg,False,Glioma,,0.0025,,,0.2988,0.3145,0.3574,0.3574
+test_real-22,missed,data/subset_v1/images/test/gl_gg_787_36a287.jpg,False,Glioma,,0.0084,0.122,,0.5684,0.3398,0.6621,0.4297
+test_real-23,missed,data/subset_v1/images/test/gl_gg_95_4a9e36.jpg,False,Glioma,,0.002,,,0.5098,0.3652,0.541,0.4277
+test_real-24,missed,data/subset_v1/images/test/me_m3_204_3cb17d.jpg,False,Meningioma,,0.0115,0.642,,0.5391,0.5098,0.6484,0.6152
+test_real-25,missed,data/subset_v1/images/test/pi_Tr_pi_0162_8edd7c.jpg,False,Pituitary,,0.0082,0.294,,0.4316,0.4707,0.5215,0.5625
+test_real-26,wrong class,data/subset_v1/images/test/gl_Tr_gl_1211_07339f.jpg,False,Meningioma,0.893,0.0157,,true class Glioma,0.5539,0.4166,0.6821,0.5391
+test_real-27,false box,data/subset_v1/images/test/gl_Tr_gl_1121_30ad59.jpg,False,Glioma,0.831,0.0146,,loose box (IoU 0.46 with a Glioma box),0.6097,0.2415,0.7393,0.354
+test_real-28,wrong class,data/subset_v1/images/test/gl_Te_gl_0195_348ca9.jpg,False,Meningioma,0.797,0.0398,,true class Glioma,0.4784,0.2221,0.6879,0.4122
+test_real-29,false box,data/subset_v1/images/test/pi_p_434_791295.jpg,False,Pituitary,0.745,0.004,,tumor elsewhere in the image,0.3451,0.4886,0.4082,0.5522
+test_real-30,false box,data/subset_v1/images/test/no_image_6_eb3ccb.jpg,False,Pituitary,0.736,0.002,,no tumor box here,0.3584,0.5693,0.4141,0.6045
+test_real-31,false box,data/subset_v1/images/test/gl_gg_540_38c51b.jpg,False,Glioma,0.706,0.0139,,loose box (IoU 0.37 with a Glioma box),0.3444,0.2836,0.4707,0.3936

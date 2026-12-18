@@ -1,0 +1,42 @@
+id,cause,what is seen
+test_own-01,low contrast,faint glioma without a bright ring; model saw it with conf 0.57 < threshold 0.67
+test_own-02,low contrast,dark (non-enhancing) glioma on a sagittal twin; conf 0.58 < 0.67
+test_own-03,box boundary,right place but the predicted box covers less than my box (IoU 0.49 < 0.5); same case as test_own-08
+test_own-04,low contrast,faint enhancing patch; conf 0.60 < 0.67
+test_own-05,near threshold,small meningioma at the skull base found with conf 0.64 just under 0.67
+test_own-06,label question,two overlapping pituitary boxes in the dataset label for one tumor; the small one is never matched
+test_own-07,normal anatomy,bright spot near the orbit taken for a glioma; the real glioma (parietal) was found
+test_own-08,box boundary,the box of test_own-03 (IoU 0.49 with the true box)
+test_own-09,box boundary,pituitary box covers only the top part of the tumor
+test_own-10,normal anatomy,normal pituitary gland on a tumor-free image taken for a pituitary tumor
+test_real-01,low contrast,large dark non-enhancing glioma (temporal); conf 0.23
+test_real-02,look-alike class,dark cystic glioma near the skull predicted as meningioma (test_real-28)
+test_real-03,small object,tiny second box (0.4% of the image) on top of a large cystic glioma
+test_real-04,small object,small satellite lesion next to the main tumor (crowded)
+test_real-05,low contrast,large irregular frontal glioma with weak enhancement; conf 0.24
+test_real-06,small object,tiny box (0.2% of the image) under a cystic glioma (crowded)
+test_real-07,label question,box at the top edge of a sagittal slice where the tumor is hardly visible
+test_real-08,box boundary,found but the box is too small (IoU 0.46) (test_real-27)
+test_real-09,look-alike class,well-circumscribed glioma predicted as meningioma (test_real-26)
+test_real-10,low contrast,large dark non-enhancing glioma
+test_real-11,low contrast,small faint lesion on a coronal slice; conf 0.39
+test_real-12,low contrast,small dark lesion on a coronal slice
+test_real-13,low contrast,faint lesion on a high axial slice
+test_real-14,low contrast,faint small lesion on a high axial slice
+test_real-15,low contrast,faint small lesion on a high axial slice
+test_real-16,box boundary,found but the box is too small (IoU 0.37) (test_real-31)
+test_real-17,small object,small enhancing lesion (0.5% of the image)
+test_real-18,low contrast,temporal lesion barely different from normal tissue
+test_real-19,low contrast,large dark non-enhancing glioma
+test_real-20,low contrast,two faint coronal lesions; the larger one missed
+test_real-21,small object,the smaller of the two faint coronal lesions (0.25% of the image)
+test_real-22,small object,small enhancing lesion (0.8% of the image)
+test_real-23,small object,tiny satellite box (0.2%) next to a found tumor (crowded)
+test_real-24,near threshold,same meningioma as test_own-05 (conf 0.64 < 0.67)
+test_real-25,label question,same duplicate pituitary box as test_own-06
+test_real-26,look-alike class,meningioma box on the glioma of test_real-09
+test_real-27,box boundary,the too-small box of test_real-08
+test_real-28,look-alike class,meningioma box on the glioma of test_real-02
+test_real-29,box boundary,same partial pituitary box as test_own-09
+test_real-30,normal anatomy,same normal pituitary gland as test_own-10
+test_real-31,box boundary,the too-small box of test_real-16
