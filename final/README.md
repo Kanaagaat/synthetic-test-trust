@@ -10,7 +10,7 @@ recipe as the baseline, the change with the same number of epochs, 3 seeds, mAP@
 precision and recall at a threshold chosen on validation, saved boxes and a command that recomputes mAP@0.5.
 Because my own test contains synthetic images, I also collected and boxed by hand a fully **real external holdout**
 (118 MRI slices from open-access articles, [`final/holdout/`](holdout/README.md)); it was added after training,
-committed before its single evaluation (commit `5b42b73`) and used for no choice.
+committed before its single evaluation (commit `a264bdb`) and used for no choice.
 
 **Start here: [`final/final_project.ipynb`](final_project.ipynb)** — one notebook that walks through data, splits,
 leakage check, training recipe, threshold choice, the main comparison, a by-hand recomputation of a reported number,

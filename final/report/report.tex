@@ -31,7 +31,7 @@ no MD5 or group shared between splits, train synthetic only from train reference
 references, no synthetic training image is a near-duplicate of a val/test image. \textbf{External holdout}: 118 MRI slices from open-access articles (PubMed Central, Wikimedia Commons; collected by a
 browser agent under my rules: open licenses, no Kaggle/Figshare/BraTS mirrors, no arrows on the brain), class from
 the authors' diagnosis, boxes drawn by me; 73 tumors and 45 normal slices; no near-duplicate of my data (dHash $\ge$ 45).
-It was added after training and committed (\texttt{5b42b73}) before its single evaluation. No training or selection choice used the
+It was added after training and committed (\texttt{a264bdb}) before its single evaluation. No training or selection choice used the
 test sets: best.pt and the confidence threshold come from the real validation split, the recipe from the bonus project (also chosen on validation).
 
 \textbf{Architecture and loss.} YOLO11n (2.6\,M parameters): a convolutional backbone (C3k2 blocks, SPPF, C2PSA
