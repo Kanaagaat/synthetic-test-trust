@@ -1,0 +1,112 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize\insertframenumber/\inserttotalframenumber\hspace{6pt}\vspace{4pt}}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\usepackage{booktabs,graphicx}
+\definecolor{own}{HTML}{E8833A}\definecolor{real}{HTML}{2B6CB0}
+
+\begin{document}
+
+\begin{frame}{Does adding synthetic gliomas help a YOLO detector on brain MRI?}
+\small Kanagat Sauranbay \quad·\quad CSCI1409 final project \quad·\quad Option B (detector)
+\vspace{10pt}
+\begin{itemize}\setlength\itemsep{6pt}
+\item \textbf{Task}: find brain tumors (glioma, meningioma, pituitary) on 2D MRI slices with YOLO11n pretrained on COCO.
+\item \textbf{Question}: real glioma images are scarce (61). Do 182 synthetic gliomas that I generated make the detector better?
+\item \textbf{Baseline} A\_low: 61 real gliomas. \textbf{Change} C\_low: + 182 synthetic. Same recipe: 100 epochs, image 512, SGD, \textbf{3 seeds}.
+\item \textbf{Main metric}: mAP@0.5 on \textcolor{own}{my own test} (my synthetic twins, boxed blind)
+      and, as a check, on the \textcolor{real}{real test}. P / R at a threshold chosen on validation.
+\item Differences from Option B: own test made of images I generated (plus an external real holdout); the change is the training data.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Data, splits and test sets}
+\begin{columns}[T]
+\column{0.56\textwidth}\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+\item Real: Kaggle ``MRI for Brain Tumor with Bounding Boxes'' (CC0), 1,350 images, \textbf{945 / 202 / 203}.
+\item Split by \textbf{leakage groups}: MD5 copies, dHash near-duplicates, consecutive files $\rightarrow$ one split.
+\item Synthetic train only from \textbf{train} images, twins only from \textbf{test} images; \texttt{check\_leakage.py}: 0 shared MD5 / groups / near-duplicates.
+\item \textbf{Own test}: 51 twins + 151 real images = 202; one box per tumor, ring in, edema out, drawn blind.
+\item \textbf{External real holdout}: 118 slices from open-access articles (73 tumors, 45 normal), boxes by me, committed before its one evaluation.
+\item Real validation for every choice; tests never used for one.
+\end{itemize}
+\column{0.42\textwidth}
+\includegraphics[width=\linewidth]{../results/fig_pairs.png}\\[-2pt]
+{\scriptsize top: real test gliomas, bottom: my twins}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Main result: A\_low vs C\_low (mean $\pm$ std, 3 seeds)}
+\begin{columns}[T]
+\column{0.55\textwidth}\footnotesize\setlength\tabcolsep{3pt}
+\begin{tabular}{lcc}
+\toprule
+ & \textcolor{own}{own test} & \textcolor{real}{real test} \\
+\midrule
+mAP@0.5 A\_low & 0.971 $\pm$ 0.002 & 0.904 $\pm$ 0.012 \\
+mAP@0.5 C\_low & \textbf{0.986 $\pm$ 0.003} & \textbf{0.921 $\pm$ 0.008} \\
+P / R A\_low & 0.915 / 0.931 & 0.908 / 0.835 \\
+P / R C\_low & 0.957 / 0.974 & 0.930 / 0.868 \\
+glioma AP50 & 0.949 $\rightarrow$ 0.976 & 0.747 $\rightarrow$ 0.785 \\
+\midrule
+\textbf{holdout} mAP@0.5 & \multicolumn{2}{c}{0.454 $\pm$ 0.020 $\rightarrow$ 0.459 $\pm$ 0.047} \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\begin{itemize}\setlength\itemsep{2pt}
+\item +0.015 / +0.017 mAP@0.5: a small gain.
+\item On real images only $\approx$1.5--2 seed std $\Rightarrow$ a hint, not proven.
+\item Copies of real images (B\_low) do not help: 0.898.
+\item With all real data, and on the external holdout, the gain disappears.
+\end{itemize}
+\column{0.43\textwidth}
+\vspace{4pt}
+\includegraphics[width=\linewidth]{../results/loss_curves.png}\\
+{\scriptsize train / validation loss (box + cls + DFL), 3 seeds each; mosaic off after epoch 90}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Negative result: my synthetic test overstates everything}
+\centering
+\includegraphics[width=0.86\linewidth]{../results/fig_main.png}
+\begin{itemize}\small
+\item \textbf{D}, trained with \emph{no} real glioma: worst on real images (0.884, glioma AP50 0.692), but looks as good as the best on my own test (0.987).
+\item External real images: every model $\approx$ 0.45. The detectors learned this dataset's look; synthetic images made from it do not widen it.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Where the model fails, and how it would be used}
+\begin{columns}[T]
+\column{0.5\textwidth}\small
+C\_low seed 0, threshold 0.67 (chosen on val):\\[3pt]
+\begin{tabular}{lcc}
+\toprule
+Cause & own & real \\
+\midrule
+low contrast (faint, non-enhancing) & 3 & 11 \\
+small object ($<$1\% of image) & 0 & 7 \\
+box boundary (IoU $<$ 0.5) & 3 & 5 \\
+glioma $\rightarrow$ meningioma & 0 & 4 \\
+normal anatomy, label, threshold & 4 & 4 \\
+\midrule
+\textbf{all errors} & \textbf{10} & \textbf{31} \\
+\bottomrule
+\end{tabular}\\[4pt]
+Misses 23 / 58 real glioma boxes, 4 / 57 synthetic.\\[3pt]
+\textbf{Holdout}: 60 errors / 73 boxes; class confusions (pituitary $\leftrightarrow$ meningioma), T2/FLAIR tumors almost never found, 0 false boxes on 45 normal slices.
+\column{0.48\textwidth}\small
+\textbf{System design}
+\begin{itemize}\setlength\itemsep{3pt}
+\item Second reader for radiologists: PACS slices $\rightarrow$ on-premise YOLO11n ($\approx$16 ms / slice on CPU) $\rightarrow$ boxes over the image.
+\item Threshold for high recall; radiologist accepts or rejects each box; data stay in the hospital.
+\item Update: retrain with confirmed real cases; replace the model only if better on a \textbf{real} hospital test.
+\item Monitor recall per class, rejected boxes, scanner / sequence drift.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\end{document}

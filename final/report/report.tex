@@ -1,0 +1,119 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,enumitem,hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{2pt}\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{document}
+
+{\large\bfseries CSCI1409 Final Project: does adding synthetic gliomas help a YOLO detector on brain MRI?}\\[2pt]
+Kanagat Sauranbay, KBTU \quad·\quad Option B (detector)\\ Code, data, predictions: \url{https://github.com/Kanaagaat/synthetic-test-trust/tree/main/final}
+
+\textbf{What I did.} I fine-tuned a COCO-pretrained YOLO11n to find brain tumors (glioma, meningioma, pituitary) on 2D MRI
+slices and asked one question: \emph{when real glioma images are scarce (61), does adding 182 synthetic gliomas that I
+generated make the detector better?} It differs from Option B in two ways:
+my own test set is made of brain-MRI images I generated and boxed myself (I cannot photograph tumors), and the one
+change is the training data instead of input size or augmentation. The main comparison, A\_low (baseline) vs C\_low
+(+ synthetic), was planned in the study design (21.11.2026) before any training; each model was trained with 3 seeds.
+Because my own test contains synthetic images, I added a fully real \textbf{external holdout} that I boxed by hand.
+
+\textbf{Data and splits.} Real images: a fixed 1,350-image subset of the public Kaggle dataset ``MRI for Brain Tumor
+with Bounding Boxes'' (CC0), split 945/202/203 by \emph{leakage groups}: exact copies (MD5), near-duplicates
+(dHash $\le$ 28/256 bits) and consecutive files (same scan series) always go to one split (no patient IDs exist).
+Synthetic gliomas were generated with OpenAI gpt-image, each from one \emph{train} image as reference; I checked every
+box. \textbf{My own test set}: the real test split with each of its 51 glioma images replaced by the synthetic twin I
+generated from it (same plane, tumor type and size; new anatomy), boxed by me \emph{blind} (no model hints);
+151 real images stay (meningioma, pituitary, 45 without a tumor). The \textbf{real test} has the same 202 images with
+the real gliomas. Labeling rule: one box per tumor around the whole tumor with its enhancing ring, not the edema;
+if I could not see a tumor or the anatomy was implausible, the image was rejected. \texttt{check\_leakage.py} confirms:
+no MD5 or group shared between splits, train synthetic only from train references, test twins only from test
+references, no synthetic training image is a near-duplicate of a val/test image. \textbf{External holdout}: 118 MRI slices from open-access articles (PubMed Central, Wikimedia Commons; collected by a
+browser agent under my rules: open licenses, no Kaggle/Figshare/BraTS mirrors, no arrows on the brain), class from
+the authors' diagnosis, boxes drawn by me; 73 tumors and 45 normal slices; no near-duplicate of my data (dHash $\ge$ 45).
+It was added after training and committed (\texttt{5b42b73}) before its single evaluation. No training or selection choice used the
+test sets: best.pt and the confidence threshold come from the real validation split, the recipe from the bonus project (also chosen on validation).
+
+\textbf{Architecture and loss.} YOLO11n (2.6\,M parameters): a convolutional backbone (C3k2 blocks, SPPF, C2PSA
+attention block), a feature-pyramid neck and an anchor-free head that predicts, at three scales, class scores and
+box-edge distributions. Loss $= 7.5\,L_\text{box}$ (CIoU) $+ 0.5\,L_\text{cls}$ (binary cross-entropy)
+$+ 1.5\,L_\text{DFL}$ (distribution focal loss). Recipe for every run: 100 epochs, image 512, batch 16, SGD (lr0 0.01,
+momentum 0.937, weight decay 5e-4, 3 warm-up epochs), default augmentation with mosaic off in the last 10 epochs,
+\texttt{deterministic=True}; Colab Tesla T4, ultralytics 8.4.190. Train and validation loss decrease smoothly for
+all seeds; the step at epoch 90 is mosaic switching off (\texttt{results/loss\_curves.png}).
+
+\textbf{Experiments and results.} mAP@0.5 (mean $\pm$ std, 3 seeds) and precision/recall at the confidence
+threshold with the best F1 on validation (0.38--0.67 for the main models). Metrics are recomputed from saved boxes by
+\texttt{final/metrics.py} (within 0.003 of \texttt{ultralytics val}).
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{llcccccc}
+\toprule
+Regime & Training gliomas & own mAP@0.5 & own P / R & real mAP@0.5 & real P / R & gl.\ AP50 real & holdout mAP \\
+\midrule
+\textbf{A\_low} (baseline) & 61 real & 0.971 $\pm$ 0.002 & 0.915 / 0.931 & 0.904 $\pm$ 0.012 & 0.908 / 0.835 & 0.747 & 0.454 $\pm$ 0.020 \\
+\textbf{C\_low} (change) & 61 real + 182 synthetic & 0.986 $\pm$ 0.003 & 0.957 / 0.974 & 0.921 $\pm$ 0.008 & 0.930 / 0.868 & 0.785 & 0.459 $\pm$ 0.047 \\
+B\_low (control) & 61 real + 182 copies & 0.971 $\pm$ 0.005 & 0.922 / 0.933 & 0.898 $\pm$ 0.004 & 0.916 / 0.839 & 0.729 & 0.436 $\pm$ 0.044 \\
+A\_full & 245 real & 0.982 $\pm$ 0.007 & 0.920 / 0.960 & 0.944 $\pm$ 0.009 & 0.913 / 0.906 & 0.858 & 0.448 $\pm$ 0.050 \\
+C\_full & 245 real + 245 synthetic & 0.987 $\pm$ 0.003 & 0.947 / 0.978 & 0.943 $\pm$ 0.005 & 0.929 / 0.906 & 0.854 & 0.478 $\pm$ 0.017 \\
+D & 245 synthetic, no real & 0.987 $\pm$ 0.007 & 0.939 / 0.986 & 0.884 $\pm$ 0.012 & 0.883 / 0.797 & 0.692 & 0.451 $\pm$ 0.037 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Main result.} Adding the synthetic gliomas raised mAP@0.5 by +0.015 on my own test and by +0.017 on the real
+test (glioma AP50 on real images 0.747 $\rightarrow$ 0.785). Copies of the same real images (B\_low) did not help, so the
+gain is not just ``more images''. On the real test the gain is only about 1.5--2 seed standard deviations with 3 seeds
+and 58 real glioma boxes, so it is a hint, not a proven effect; with all real data (C\_full vs A\_full) it disappears. \textbf{On the external holdout every model falls to
+mAP@0.5 $\approx$ 0.45 and the gain is gone} (0.454 $\rightarrow$ 0.459, far inside the seed spread; only glioma AP50
+0.195 $\rightarrow$ 0.295): the detectors learned the look of this one dataset, and synthetic images made from it do not widen it.
+The log of all 37 training runs (bonus runs, 18 main runs, 2 reproducibility controls, 12 RT-DETR-l runs, 2 closed
+CUT ablations) is in \texttt{final/experiments.csv}.
+
+\textbf{Error analysis} (C\_low seed 0, threshold 0.67; every error drawn in \texttt{results/errors\_*.jpg}).
+On my own test the model makes 10 errors, on the real test 31. Causes on the real test: low-contrast (faint or
+dark, non-enhancing) gliomas 11, small objects below 1\% of the image, often satellites next to a larger tumor, 7,
+box boundary (right place, IoU $<$ 0.5) 5, glioma predicted as meningioma 4, label questions (duplicate or hardly
+visible box) 2, normal anatomy (normal pituitary gland) 1, just under the threshold 1. It misses 23 of 58 real
+glioma boxes but only 4 of 57 synthetic ones: the generator makes clear ring-enhancing tumors and rarely the faint or
+small ones that are hard in reality. Many misses have a correct box with lower confidence, so a lower threshold
+(e.g.\ 0.25) raises recall at the cost of precision. On the external holdout the same model makes 60 errors for 73
+boxes: 15 tumors not found, 12 found below the threshold, 22 with a confused class (glioma or pituitary macroadenoma
+called meningioma, skull-base meningioma called pituitary), and T2/FLAIR tumors are almost never found (0--1 of 12 for
+every model; training tumors are contrast T1); it puts no false box on 43--45 of the 45 normal slices.
+
+\textbf{Negative result.} Model D, trained with no real glioma at all, is the \emph{worst} on real images
+(mAP@0.5 0.884, glioma AP50 0.692) but looks as good as the best on my synthetic test (0.987). My own test therefore
+cannot rank models: it would select a model that misses many more real tumors. The reason is a domain gap: the
+synthetic gliomas are easier and different from real ones, so a test built from them overstates every model and
+rewards training on the same kind of images. A second negative result: translating the synthetic images toward the
+look of real ones with an unpaired translator (CUT, two runs) kept the tumors but did not remove the difference.
+
+\textbf{System design.} Use: a second-reader tool for radiologists. Slices of an MRI series are exported from the
+hospital PACS, resized to 512 px and sent to an on-premise inference service (YOLO11n, about 16 ms per slice on a
+laptop CPU, so a 30-slice series in under a second); boxes with class and confidence are shown over the image, and
+the radiologist accepts or rejects each one. The threshold is set on validation for high recall, because a missed
+tumor costs more than a false alarm; the data never leave the hospital. Updating: confirmed cases are added to
+training and validation, the model is retrained with the same recipe, and a new model replaces the old one only if it
+is better on a fixed, real, held-out test from the same hospital~--- never on a synthetic test. Monitoring: recall per
+class, share of rejected boxes, and drift in scanner and MRI sequence (my data are mostly contrast T1).
+
+\begin{figure}[h!]\centering
+\includegraphics[width=0.355\linewidth]{../results/fig_pairs.png}\hfill
+\includegraphics[width=0.625\linewidth]{../results/fig_main.png}
+\caption{\small Left: real test gliomas (top) and the synthetic twins I generated from them (bottom), with my boxes.
+Right: mAP@0.5 on my own test, the real test and the external real holdout (mean $\pm$ std, 3 seeds). D looks best on my own test and is the worst on the real test; on the external holdout all models fall to about 0.45.}
+\end{figure}
+\begin{figure}[h!]\centering
+\includegraphics[width=0.8\linewidth]{../results/loss_curves.png}
+\caption{\small Training and validation loss (box + cls + DFL, log scale) of the two main models, 3 seeds each. Mosaic augmentation is off after epoch 90.}
+\end{figure}
+
+\textbf{AI-use statement.} I used Claude Code (Anthropic) as a coding
+agent: it wrote and ran most of the analysis and evaluation code of the study and of this package and helped with
+the documentation and this report. Synthetic images were made with OpenAI gpt-image (through the Codex CLI) and
+Google Gemini; the holdout candidates were found and downloaded by OpenAI Codex with a browser under rules I wrote.
+I designed the study, drew and checked every box myself, checked the outputs and every number in this
+report against the saved files, and I can explain each step.
+
+\end{document}

@@ -1,0 +1,61 @@
+id,image,class,sequence,cause
+holdout-01,final/holdout/images/glioma_001.jpg,Glioma,T1+C,missed: not found at all
+holdout-02,final/holdout/images/glioma_003.jpg,Glioma,T1+C,missed: found below the threshold
+holdout-03,final/holdout/images/glioma_005.jpg,Glioma,T1+C,missed: not found at all
+holdout-04,final/holdout/images/glioma_006.jpg,Glioma,T2/FLAIR,missed: found but wrong class
+holdout-05,final/holdout/images/glioma_007.jpg,Glioma,FLAIR,missed: T2/FLAIR slice
+holdout-06,final/holdout/images/glioma_009.jpg,Glioma,T1,missed: found but wrong class
+holdout-07,final/holdout/images/glioma_010.jpg,Glioma,T1+C,missed: found below the threshold
+holdout-08,final/holdout/images/glioma_011.jpg,Glioma,T1+C,missed: found below the threshold
+holdout-09,final/holdout/images/glioma_013.jpg,Glioma,unspecified,missed: not found at all
+holdout-10,final/holdout/images/glioma_015.jpg,Glioma,T2,missed: T2/FLAIR slice
+holdout-11,final/holdout/images/glioma_016.jpg,Glioma,T1+C,missed: found but wrong class
+holdout-12,final/holdout/images/glioma_017.jpg,Glioma,unspecified,missed: not found at all
+holdout-13,final/holdout/images/glioma_018.jpg,Glioma,T1+C,missed: found below the threshold
+holdout-14,final/holdout/images/glioma_019.jpg,Glioma,T1+C,missed: not found at all
+holdout-15,final/holdout/images/glioma_020.jpg,Glioma,contrast-enhanced (weighting unspecified),missed: found but wrong class
+holdout-16,final/holdout/images/glioma_022.jpg,Glioma,T1+C,missed: not found at all
+holdout-17,final/holdout/images/glioma_023.jpg,Glioma,T1+C,missed: not found at all
+holdout-18,final/holdout/images/glioma_024.jpg,Glioma,contrast-enhanced (weighting unspecified),missed: not found at all
+holdout-19,final/holdout/images/glioma_025.jpg,Glioma,T1+C,missed: not found at all
+holdout-20,final/holdout/images/glioma_027.jpg,Glioma,T2,missed: T2/FLAIR slice
+holdout-21,final/holdout/images/glioma_028.jpg,Glioma,T1,missed: not found at all
+holdout-22,final/holdout/images/glioma_030.jpg,Glioma,FLAIR,missed: T2/FLAIR slice
+holdout-23,final/holdout/images/meningioma_004.jpg,Meningioma,T1+C,missed: found below the threshold
+holdout-24,final/holdout/images/meningioma_006.jpg,Meningioma,unspecified,missed: not found at all
+holdout-25,final/holdout/images/meningioma_008.jpg,Meningioma,T1+C,missed: found but wrong class
+holdout-26,final/holdout/images/meningioma_009.jpg,Meningioma,T1+C,missed: found below the threshold
+holdout-27,final/holdout/images/meningioma_010.jpg,Meningioma,unspecified,missed: found below the threshold
+holdout-28,final/holdout/images/meningioma_016.jpg,Meningioma,contrast-enhanced (weighting unspecified),missed: found below the threshold
+holdout-29,final/holdout/images/meningioma_017.jpg,Meningioma,T1+C,missed: found below the threshold
+holdout-30,final/holdout/images/meningioma_018.jpg,Meningioma,T2,missed: found but wrong class
+holdout-31,final/holdout/images/meningioma_019.jpg,Meningioma,T2,missed: found but wrong class
+holdout-32,final/holdout/images/meningioma_020.jpg,Meningioma,unspecified,missed: found below the threshold
+holdout-33,final/holdout/images/pituitary_002.jpg,Pituitary,contrast-enhanced (weighting unspecified),missed: not found at all
+holdout-34,final/holdout/images/pituitary_009.jpg,Pituitary,unspecified,missed: not found at all
+holdout-35,final/holdout/images/pituitary_013.jpg,Pituitary,FLAIR,missed: found but wrong class
+holdout-36,final/holdout/images/pituitary_021.jpg,Pituitary,T1+C,missed: not found at all
+holdout-37,final/holdout/images/pituitary_026.jpg,Pituitary,T2,missed: T2/FLAIR slice
+holdout-38,final/holdout/images/pituitary_027.jpg,Pituitary,T2,missed: T2/FLAIR slice
+holdout-39,final/holdout/images/pituitary_030.jpg,Pituitary,T2,missed: T2/FLAIR slice
+holdout-40,final/holdout/images/pituitary_031.jpg,Pituitary,T1+C,missed: found but wrong class
+holdout-41,final/holdout/images/pituitary_032.jpg,Pituitary,T1+C,missed: found but wrong class
+holdout-42,final/holdout/images/pituitary_033.jpg,Pituitary,T2,missed: T2/FLAIR slice
+holdout-43,final/holdout/images/pituitary_035.jpg,Pituitary,unspecified,missed: found below the threshold
+holdout-44,final/holdout/images/pituitary_037.jpg,Pituitary,T1+C,missed: found but wrong class
+holdout-45,final/holdout/images/pituitary_039.jpg,Pituitary,unspecified,missed: found below the threshold
+holdout-46,final/holdout/images/pituitary_040.jpg,Pituitary,contrast-enhanced (weighting unspecified),missed: not found at all
+holdout-47,final/holdout/images/pituitary_032.jpg,Meningioma,T1+C,box with the wrong class
+holdout-48,final/holdout/images/glioma_006.jpg,Meningioma,T2/FLAIR,box with the wrong class
+holdout-49,final/holdout/images/glioma_020.jpg,Meningioma,contrast-enhanced (weighting unspecified),box with the wrong class
+holdout-50,final/holdout/images/glioma_009.jpg,Meningioma,T1,box with the wrong class
+holdout-51,final/holdout/images/pituitary_030.jpg,Pituitary,T2,false box: no tumor there
+holdout-52,final/holdout/images/meningioma_018.jpg,Pituitary,T2,box with the wrong class
+holdout-53,final/holdout/images/meningioma_008.jpg,Pituitary,T1+C,box with the wrong class
+holdout-54,final/holdout/images/glioma_018.jpg,Glioma,T1+C,false box: loose (IoU < 0.5)
+holdout-55,final/holdout/images/glioma_016.jpg,Meningioma,T1+C,box with the wrong class
+holdout-56,final/holdout/images/pituitary_031.jpg,Meningioma,T1+C,box with the wrong class
+holdout-57,final/holdout/images/pituitary_037.jpg,Glioma,T1+C,box with the wrong class
+holdout-58,final/holdout/images/pituitary_040.jpg,Glioma,contrast-enhanced (weighting unspecified),false box: no tumor there
+holdout-59,final/holdout/images/pituitary_013.jpg,Meningioma,FLAIR,box with the wrong class
+holdout-60,final/holdout/images/meningioma_019.jpg,Pituitary,T2,box with the wrong class

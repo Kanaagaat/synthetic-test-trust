@@ -63,7 +63,7 @@ def main(do_predict=True):
         w.writeheader()
         w.writerows(rows)
 
-    metrics = [k for k in rows[0] if k.startswith(("val_", "test_", "conf"))]
+    metrics = [k for k in rows[0] if k.startswith(("val_", "test_", "holdout_", "conf"))]
     with open(out / "summary.csv", "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["regime", "training set", "n_seeds"] + [f"{k}_{x}" for k in metrics for x in ("mean", "std")])

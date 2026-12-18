@@ -3,7 +3,7 @@
     python final/plot_figures.py
 
 fig_pairs.png  three real test gliomas (top) and the synthetic twins I generated from them (bottom), true boxes in green
-fig_main.png   mAP@0.5 of every regime on my own test and on the real test (mean and std over 3 seeds)
+fig_main.png   mAP@0.5 of every regime on my own test, the real test and the external web holdout (mean and std, 3 seeds)
 """
 import csv
 from collections import defaultdict
@@ -58,21 +58,24 @@ fig.savefig(RES / "fig_pairs.png", dpi=150)
 rows = list(csv.DictReader(open(RES / "summary.csv")))
 names = [r["regime"] for r in rows]
 x = range(len(names))
+series = [("test_own_mAP50", "own test (synthetic gliomas)", "#e8833a"), ("test_real_mAP50", "real test", "#2b6cb0")]
+if "holdout_mAP50_mean" in rows[0]:
+    series.append(("holdout_mAP50", "external web holdout (real)", "#5a5a5a"))
+width = 0.8 / len(series)
 fig, ax = plt.subplots(figsize=(7.5, 3.4))
-for k, (col, label, color) in enumerate([("test_own_mAP50", "own test (synthetic gliomas)", "#e8833a"),
-                                          ("test_real_mAP50", "real test", "#2b6cb0")]):
+for k, (col, label, color) in enumerate(series):
     m = [float(r[f"{col}_mean"]) for r in rows]
     s = [float(r[f"{col}_std"]) for r in rows]
-    xs = [i + (k - 0.5) * 0.38 for i in x]
-    ax.bar(xs, m, 0.36, yerr=s, capsize=3, color=color, label=label)
+    xs = [i + (k - (len(series) - 1) / 2) * width for i in x]
+    ax.bar(xs, m, width * 0.95, yerr=s, capsize=2, color=color, label=label)
     for xi, mi, si in zip(xs, m, s):
-        ax.text(xi, mi + si + 0.003, f"{mi:.3f}", ha="center", fontsize=7)
+        ax.text(xi, mi + si + 0.01, f"{mi:.2f}", ha="center", fontsize=6.5)
 ax.set_xticks(list(x), names)
-ax.set_ylim(0.85, 1.02)
+ax.set_ylim(0.3 if len(series) == 3 else 0.85, 1.08 if len(series) == 3 else 1.02)
 ax.set_ylabel("mAP@0.5 (3 seeds)")
 ax.axvspan(-0.5, 1.5, color="#f2f2f2", zorder=-1)
-ax.text(0.5, 1.008, "main comparison", ha="center", fontsize=8, color="#555")
-ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2, fontsize=8, frameon=False)
+ax.text(0.5, 1.05 if len(series) == 3 else 1.008, "main comparison", ha="center", fontsize=8, color="#555")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=len(series), fontsize=8, frameon=False)
 ax.grid(axis="y", alpha=0.3)
 fig.tight_layout()
 fig.savefig(RES / "fig_main.png", dpi=150)
