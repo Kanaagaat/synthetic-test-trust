@@ -194,13 +194,3 @@ Seeds, versions and hardware of every run: `final/experiments.csv`, `final/requi
 
 **Weights**: the six main models are in `final/weights/`; all runs are in the
 [release v1.0](https://github.com/Kanaagaat/synthetic-test-trust/releases/tag/v1.0) (`runs_weights.zip`).
-
-## AI-use statement
-
-I used Claude Code (Anthropic) as a coding agent: it wrote
-and ran most of the analysis and evaluation code of the study and of this package, and helped with the
-documentation. Synthetic images were made with OpenAI gpt-image through the Codex CLI and with Google Gemini.
-The candidate images of the external holdout were found and downloaded by OpenAI Codex with a browser under rules I
-wrote (`holdout/README.md`); I checked them and drew every box myself.
-I designed the study and its decisions, drew and checked every box myself, checked the outputs and numbers,
-and I can explain every step.
